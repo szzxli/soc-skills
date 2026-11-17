@@ -4,6 +4,51 @@
 >
 > **▶ Live demo:** https://szzxli.github.io/soc-skills/web/?ref=gh-socskills — runs in your browser, no sign-up, no install.
 
+## Install — one command
+
+```bash
+git clone https://github.com/szzxli/soc-skills.git && cd soc-skills && bash install.sh
+```
+
+That checks for Python 3.8+ and runs the smoke test (`python3 smoke.py`).
+No network, no `pip install`, no API keys — every Python file in this
+repo is standard library only. (`./install.sh` works too, after
+`chmod +x install.sh`; `bash install.sh` does not need the executable bit.)
+
+Verify anytime with:
+
+```bash
+python3 smoke.py
+```
+
+**What "runnable" means here:** the smoke test proves the code runs on
+synthetic samples — detectors fire on a malicious sample line and stay
+silent on a benign one, the grader harness builds an evidence pack, and
+the static site check passes. It does **not** measure production
+detection accuracy; each lab card states its own validation honestly.
+Detectors read a log file (`python3 labs/<name>-detect.py <logfile>`,
+or stdin if no file is given); the one exception is
+`cve-2026-21589-detect.py`, which runs its own self-test with no input.
+Synthetic sample logs live in the companion repo,
+[`soc-home-lab/07-kev-hunting/samples/`](https://github.com/szzxli/soc-home-lab/tree/main/07-kev-hunting/samples).
+The weekly intel fetch (`intel/fetch_weekly.py`, CISA KEV + NVD) needs
+network and is not part of the install.
+
+### Lab detectors
+
+| Script | Detects | Run |
+|---|---|---|
+| `labs/agent-tool-unauth-rce-detect.py` | Unauthenticated calls to AI-agent tool-execution endpoints (Letta, LangChain-Chatchat, DB-GPT, piflow, Cognition) | `python3 labs/agent-tool-unauth-rce-detect.py <access.log>` |
+| `labs/cve-2026-102764-detect.py` | BeyondTrust auth-bypass artifacts: webshell, SUID-root, vault access, boot persistence, tunnel, priv-esc, log gaps | `python3 labs/cve-2026-102764-detect.py <appliance.log>` |
+| `labs/cve-2026-104935-detect.py` | Ivanti Connect Secure `welcome.cgi` auth bypass via anomalous `X-DSCGI-PATH` header, `/home/runtime/tmp` execution races, bursts | `python3 labs/cve-2026-104935-detect.py <access.log>` |
+| `labs/cve-2026-110447-detect.py` | Nextcloud `richdocumentscode` `proxy.php` injection probes, dropped `shx*.php` shells, shell commands | `python3 labs/cve-2026-110447-detect.py <access.log>` |
+| `labs/cve-2026-110936-detect.py` | Siemens Software Center DLL sideloading in Sysmon JSONL | `python3 labs/cve-2026-110936-detect.py <sysmon.jsonl>` |
+| `labs/cve-2026-21589-detect.py` | Atlassian `::` path-traversal heuristic (self-test, no input file) | `python3 labs/cve-2026-21589-detect.py` |
+| `labs/cve-2026-25243-detect.py` | Redis `RESTORE` abuse, `DEBUG` in production, `FLUSHALL`/`FLUSHDB` after `RESTORE`, oversized payloads | `python3 labs/cve-2026-25243-detect.py <redis-audit.log>` |
+| `labs/cve-2026-85097-detect.py` | Bricksforge nonce harvesting, weaponized form submits, dropped PHP shells (WordPress) | `python3 labs/cve-2026-85097-detect.py <access.log>` |
+| `labs/cve-2026-96652-plex2shell-detect.py` | Plex2Shell chain stages (CVE-2026-96652/96654/96655/96656) in Plex access logs | `python3 labs/cve-2026-96652-plex2shell-detect.py <access.log>` |
+| `labs/m365-app-identity-persistence-detect.py` | M365 / Entra app-identity persistence: privileged role grants, credential adds, cross-app bursts | `python3 labs/m365-app-identity-persistence-detect.py <audit.jsonl>` |
+
 **Quick start**
 
 1. Open the [live site](https://szzxli.github.io/soc-skills/web/?ref=gh-socskills) and take the self-assessment.

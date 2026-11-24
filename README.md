@@ -47,6 +47,7 @@ network and is not part of the install.
 | `labs/cve-2026-25243-detect.py` | Redis `RESTORE` abuse, `DEBUG` in production, `FLUSHALL`/`FLUSHDB` after `RESTORE`, oversized payloads | `python3 labs/cve-2026-25243-detect.py <redis-audit.log>` |
 | `labs/cve-2026-85097-detect.py` | Bricksforge nonce harvesting, weaponized form submits, dropped PHP shells (WordPress) | `python3 labs/cve-2026-85097-detect.py <access.log>` |
 | `labs/cve-2026-96652-plex2shell-detect.py` | Plex2Shell chain stages (CVE-2026-96652/96654/96655/96656) in Plex access logs | `python3 labs/cve-2026-96652-plex2shell-detect.py <access.log>` |
+| `labs/intent-drift-ledger.py` | Intent-drift ledger: scores a recorded agent session against the original request, one ledger row per call, first threshold crossing (log-only trial) | `python3 labs/intent-drift-ledger.py <session.jsonl> [--output <ledger.jsonl>]` |
 | `labs/m365-app-identity-persistence-detect.py` | M365 / Entra app-identity persistence: privileged role grants, credential adds, cross-app bursts | `python3 labs/m365-app-identity-persistence-detect.py <audit.jsonl>` |
 
 **Quick start**
@@ -116,7 +117,7 @@ If you work in a SOC or hire for one: blind-rate a public sample evidence bundle
 
 - **Phase 1** ✅ — Taxonomy + first profile (this repo's core)
 - **Phase 2** ✅ — AI grader with validation
-- **Phase 3** — Weekly CVE-driven lab cards (threat intel → reproducible scenarios → NICE-mapped)
+- **Phase 3** — Weekly CVE-driven lab cards (threat intel → reproducible scenarios → NICE-mapped). New 2026-11-23: intent-drift ledger lab card ([`labs/intent-drift-ledger.md`](labs/intent-drift-ledger.md)) — the drift-across-turns gap the home-lab guard lists as unit U24, log-only trial, no real agent traffic scored yet.
 - **Phase 4** — Public profile pages (a printable résumé/LinkedIn one-pager ships today)
 - **Validation** — collect blind human ratings; publish inter-rater agreement
 

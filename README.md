@@ -87,6 +87,8 @@ Result: employers fall back on lazy year-count filters, and skilled people get s
 
 Companion repo with the actual labs: [szzxli/soc-home-lab](https://github.com/szzxli/soc-home-lab)
 
+Companion ATT&CK layer: [soc-home-lab cited-technique layer](https://szzxli.github.io/soc-home-lab/web/attack-layer.html?ref=attck-nav) — lab coverage only, not a certification or complete ATT&CK coverage.
+
 ## Verification packages: what they prove
 
 A verification package is the profile JSON plus a SHA-256 hash of it. A matching hash on the [Verify page](https://szzxli.github.io/soc-skills/web/verify.html?ref=gh-socskills) proves **the file is unchanged since the hash was made** — nothing more. It is not a digital signature: it does not prove the content is truthful, who made it, or when (the "issued" time is self-asserted), and anyone who edits a package can recompute its hash.

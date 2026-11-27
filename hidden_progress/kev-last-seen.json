@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1769,
-  "feedVersion": "2026.11.06",
-  "maxDateAddedSeen": "2026-11-06",
-  "note": "2026-11-07 lean run: catalog 2026.11.06 count 1769. NEW CVE-2026-19868 SonicWall SonicOS SSLVPN Use of Single-factor Authentication (CWE-308, added 2026-11-06, due 2026-11-20) — no matching lab; proposal only. No card/status change on live page; stamp N/A on soc-skills web."
+  "feedCount": 1805,
+  "feedVersion": "2026.11.25",
+  "maxDateAddedSeen": "2026-11-25",
+  "note": "2026-11-27 lean run: catalog 2026.11.25 count 1805, released 2026-11-25T19:48:12.4344Z. Last hidden stamp was 2026.11.06 / 1769. Newest since previous live-site stamp (2026.11.23): 11/24 Drupal Core CVE-2026-132165, Optimizely Web Experimentation CVE-2026-132224, Idunno AntiCsrf CVE-2026-131914; 11/25 Mitel MiCollab (CVE-2026-133275/133303/133311/133323/133324), Vates Xen Orchestra CVE-2026-133469, HPE Juniper Session Smart CVE-2026-103406, Danfoss AK-SM 800A (CVE-2023-25914/25915, CVE-2025-41450). No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
 }

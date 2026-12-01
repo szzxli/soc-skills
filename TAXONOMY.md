@@ -22,7 +22,7 @@
 | D5 Binary / malware triage | Cyber Defense Analyst (PR-CDA-001) | Protect and Defend |
 | D6 Cloud security (AWS) hands-on | Cyber Defense Analyst (PR-CDA-001) | Protect and Defend |
 | D7 Security automation & scripting | Cross-role capability (programming/scripting KSAs across NICE roles) | — |
-| D8 AI agent security & governance | No direct NICE work-role mapping yet | — |
+| D8 AI security (agents, tools, and logs) | No direct NICE work-role mapping yet | — |
 
 Source: NICE Framework v2.0.0 work role listing (niccs.cisa.gov / NIST NICE
 pages); PR-CDA-001 / PR-CIR-001 definitions per official NICE work role
@@ -140,7 +140,7 @@ notes, and inject-response write-ups — not self-assessment.
 - **L3**: Production-grade automation (CI, code review, long-term maintenance,
   multi-person collaboration).
 
-### D8 · AI agent security & governance
+### D8 · AI security (agents, tools, and logs)
 - **L1**: Can inventory the AI agents in an environment (identity, owner,
   model/provider, granted tools and permissions); reads agent tool-call /
   function-call logs; can describe expected vs. anomalous agent behavior

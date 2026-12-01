@@ -73,7 +73,7 @@ Evidence-bundle JSON, structure:
 - L2: Independently wrote tools solving real analysis pain points (CLI args, error handling, test coverage); code has a README others can run to reproduce.
 - L3: Production-grade automation (CI, code review, long-term maintenance, multi-person collaboration).
 
-### D8 · AI agent security & governance (no direct NICE work-role mapping yet)
+### D8 · AI security (agents, tools, and logs) (no direct NICE work-role mapping yet)
 - L1: Inventories AI agents in an environment (identity, owner, model/provider, granted tools and permissions); reads agent tool-call logs; describes expected vs. anomalous agent behavior (unplanned tool use, privilege-escalation attempts, bulk or out-of-scope data access).
 - L2: Independently audited agent activity logs end to end and produced findings with evidence; applied lifecycle governance hands-on: pre-deployment evaluation against a fixed test set, least-privilege tool scoping, prompt-injection resistance checks (direct and indirect), separation between the agent's operator and its evaluator (the operator never grades their own agent), incident handling for a misbehaving agent (suspend → revoke credentials → review records), decommissioning with credential revocation and archived records.
 - L3: Ran security monitoring and governance for a production fleet of AI agents under real incident pressure.

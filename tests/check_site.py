@@ -201,7 +201,14 @@ check("level-legend" in index.ids and all(t in idx_src[:hero_end] for t in ("L1+
 gl = idx_src[hero_end:idx_src.find('<section class="panels"')]
 check("<b>NICE</b>" in gl and "<b>KEV</b>" in gl, "NICE and KEV glossed before first use")
 check("soc-home-lab/web/?ref=socskills" in gl and "where you practice" in gl, "soc-home-lab relationship line with ?ref=socskills")
-check(all("ref=socskills" in h for h in index.links if "szzxli.github.io/soc-home-lab" in h), "every soc-home-lab site link carries ?ref=socskills")
+check(all(("ref=socskills" in h or "ref=soc-skills-ai" in h) for h in index.links if "szzxli.github.io/soc-home-lab" in h), "every soc-home-lab site link carries ?ref=socskills or ?ref=soc-skills-ai")
+check("D8:['AI agent attacks practice pack']" in idx_src, "HOMELAB_BY_DOMAIN maps D8 to the AI agent attacks practice pack")
+check("https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai" in idx_src, "D8 practice links use ?ref=soc-skills-ai exactly")
+for _anchor in ["#exercise-prompt-injection", "#exercise-tool-abuse", "#exercise-unauth-rce", "#exercise-log-telemetry"]:
+    check(_anchor in idx_src, f"D8 practice link anchor {_anchor} present")
+check("ai-agent-attacks.html?ref=soc-skills-ai#exercise-prompt-injection" in idx_src, "assessment starter example links to the prompt-injection exercise")
+check('"domains": ["D8"]' in idx_src and "AGENT-TOOL-RCE" in idx_src, "agent-tool lab card is mapped to D8")
+check("AI security (agents, tools, and logs)" in idx_src, "D8 display name is 'AI security (agents, tools, and logs)'")
 faq_priv = re.search(r"<dt>Where does my data go\?</dt>\s*<dd>(.*?)</dd>", idx_src, re.S)
 check(faq_priv is not None and faq_priv.group(1).startswith("It stays in your browser") and "may log or retain" in faq_priv.group(1),
       "privacy answer leads with 'stays in your browser' + provider retention caveat")

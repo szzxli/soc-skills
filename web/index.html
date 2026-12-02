@@ -331,7 +331,7 @@ footer .flinks a{margin:0 6px}
   <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span class="ptxt"><span class="pk">01 · ASSESS</span><h2>Self-assessment</h2></span><span class="phint">No key</span><span class="pchev" aria-hidden="true"></span></summary>
   <div class="pbody">
   <p class="lead">Two questions per domain. Answer honestly — the honesty check at the end downgrades anything you can't evidence.</p>
-  <p style="font-size:13.5px;color:var(--soft);margin-top:6px">New to D8 AI security? <a href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai#exercise-prompt-injection" target="_blank" rel="noopener" data-count="open-ai-practice">See an example: spot prompt-injection signs in a short synthetic log</a>.</p>
+  <p style="font-size:13.5px;color:var(--soft);margin-top:6px">New to D8 AI security? <a href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai#exercise-prompt-injection" target="_blank" rel="noopener" data-count="open-ai-practice">See an example: spot prompt-injection signs in a short synthetic log</a>. Thinking about reporting a real AI bug? <a href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html?ref=soc-skills-ai" target="_blank" rel="noopener" data-count="open-bounty-scope">Read the authorized-disclosure and bounty scope guide</a>.</p>
   <div class="card" id="quiz"></div>
   <div class="honesty">
     <label><input type="checkbox" id="evidence-check" style="margin-top:4px">
@@ -622,7 +622,7 @@ document.getElementById("buglink").addEventListener("click", function (e) {
     }
     ls = "~" + (b / 1024).toFixed(1) + " KB";
   } catch (err) {}
-  var body = "## Environment\n- App version: v30 (web)\n- User agent: " + ua
+  var body = "## Environment\n- App version: v31 (web)\n- User agent: " + ua
     + "\n- localStorage used: " + ls
     + "\n\n## What happened\n\n\n## Steps to reproduce\n\n\n## Expected\n";
   location.href = "https://github.com/szzxli/soc-skills/issues/new?title="

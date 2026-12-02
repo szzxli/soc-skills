@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1805,
-  "feedVersion": "2026.11.25",
-  "maxDateAddedSeen": "2026-11-25",
-  "note": "2026-11-27 lean run: catalog 2026.11.25 count 1805, released 2026-11-25T19:48:12.4344Z. Last hidden stamp was 2026.11.06 / 1769. Newest since previous live-site stamp (2026.11.23): 11/24 Drupal Core CVE-2026-132165, Optimizely Web Experimentation CVE-2026-132224, Idunno AntiCsrf CVE-2026-131914; 11/25 Mitel MiCollab (CVE-2026-133275/133303/133311/133323/133324), Vates Xen Orchestra CVE-2026-133469, HPE Juniper Session Smart CVE-2026-103406, Danfoss AK-SM 800A (CVE-2023-25914/25915, CVE-2025-41450). No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
+  "feedCount": 1810,
+  "feedVersion": "2026.11.30",
+  "maxDateAddedSeen": "2026-11-30",
+  "note": "2026-12-02 lean run: catalog 2026.11.30 count 1810, released 2026-11-30T19:44:39.2733Z. Last hidden stamp was 2026.11.25 / 1805. Newest since previous live-site stamp: 11/27 OSGeo GeoServer CVE-2026-120705 / CVE-2026-129243, Drupal Core CVE-2026-136716; 11/30 TYPO3 CMS CVE-2026-125160, Rejetto HTTP File Server (HFS) CVE-2026-61500. No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
 }

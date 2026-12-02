@@ -142,18 +142,18 @@ notes, and inject-response write-ups — not self-assessment.
 
 ### D8 · AI security (agents, tools, and logs)
 - **L1**: Can inventory the AI agents in an environment (identity, owner,
-  model/provider, granted tools and permissions); reads agent tool-call /
-  function-call logs; can describe expected vs. anomalous agent behavior
-  (unplanned tool use, privilege-escalation attempts, bulk or out-of-scope
-  data access).
-- **L2**: Has independently audited agent activity logs end to end and
-  produced findings with evidence; applies lifecycle governance in practice:
+  model/provider, granted tools and permissions); spots prompt-injection
+  signs in logs (content that tries to override the agent's instructions
+  or steer it to call tools it should not) and tool-abuse patterns in
+  those logs.
+- **L2**: Has independently triaged AI agent / tool abuse and
+  vulnerabilities in AI tooling end to end and produced findings with
+  evidence; protects LLM application logs and telemetry (collect the
+  minimum; keep prompts, secrets, and user content out of public paths;
+  control access); applies lifecycle governance in practice:
   pre-deployment evaluation against a fixed test set, least-privilege tool
-  scoping, prompt-injection resistance checks (direct and indirect),
-  separation between the agent's operator and its evaluator (the operator
-  never grades their own agent), incident handling for a misbehaving agent
-  (suspend → revoke credentials → review records), and decommissioning that
-  revokes credentials and archives the agent's records.
+  scoping, an evaluator independent of the agent's operator, and
+  decommissioning that revokes credentials.
 - **L3**: Ran security monitoring and governance for a production fleet of
   AI agents under real incident pressure.
 - **Reference frameworks**: threat classes per the OWASP Top 10 for LLM

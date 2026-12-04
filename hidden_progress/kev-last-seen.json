@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1810,
-  "feedVersion": "2026.11.30",
-  "maxDateAddedSeen": "2026-11-30",
-  "note": "2026-12-02 lean run: catalog 2026.11.30 count 1810, released 2026-11-30T19:44:39.2733Z. Last hidden stamp was 2026.11.25 / 1805. Newest since previous live-site stamp: 11/27 OSGeo GeoServer CVE-2026-120705 / CVE-2026-129243, Drupal Core CVE-2026-136716; 11/30 TYPO3 CMS CVE-2026-125160, Rejetto HTTP File Server (HFS) CVE-2026-61500. No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
+  "feedCount": 1811,
+  "feedVersion": "2026.12.03",
+  "maxDateAddedSeen": "2026-12-03",
+  "note": "2026-12-04 lean run: catalog 2026.12.03 count 1811, released 2026-12-03T17:50:29.3601Z. Last hidden stamp was 2026.11.30 / 1810. Newest since previous live-site stamp: 12/03 Acronis Backup CVE-2026-87887 (incorrect authorization, CWE-863, due 2026-12-17). No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
 }

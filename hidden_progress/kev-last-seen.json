@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1811,
-  "feedVersion": "2026.12.03",
-  "maxDateAddedSeen": "2026-12-03",
-  "note": "2026-12-04 lean run: catalog 2026.12.03 count 1811, released 2026-12-03T17:50:29.3601Z. Last hidden stamp was 2026.11.30 / 1810. Newest since previous live-site stamp: 12/03 Acronis Backup CVE-2026-87887 (incorrect authorization, CWE-863, due 2026-12-17). No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
+  "feedCount": 1814,
+  "feedVersion": "2026.12.04",
+  "maxDateAddedSeen": "2026-12-04",
+  "note": "2026-12-07 lean run: catalog 2026.12.04 count 1814, released 2026-12-04T18:49:17.5459Z. Last hidden stamp was 2026.12.03 / 1811. Newest since previous stamp: 12/04 Microsoft Azure API Management CVE-2026-139934 (incorrect authorization, due 2026-12-07); Ping Identity PingIDM CVE-2026-80325 (incorrect permission assignment, due 2026-12-07) and CVE-2026-80326 (improper preservation of permissions, due 2026-12-07). No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
 }

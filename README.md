@@ -119,7 +119,7 @@ If you work in a SOC or hire for one: blind-rate a public sample evidence bundle
 
 - **Phase 1** ✅ — Taxonomy + first profile (this repo's core)
 - **Phase 2** ✅ — AI grader with validation
-- **Phase 3** — Weekly CVE-driven lab cards (threat intel → reproducible scenarios → NICE-mapped). New 2026-11-23: intent-drift ledger lab card ([`labs/intent-drift-ledger.md`](labs/intent-drift-ledger.md)) — the drift-across-turns gap the home-lab guard lists as unit U24, log-only trial, no real agent traffic scored yet.
+- **Phase 3** — Weekly CVE-driven lab cards (threat intel → reproducible scenarios → NICE-mapped). New 2026-11-23: intent-drift ledger lab card ([`labs/intent-drift-ledger.md`](labs/intent-drift-ledger.md)) — the drift-across-turns gap the home-lab guard lists as unit U24, log-only trial, no real agent traffic scored yet. New 2026-12-07: agent security operations lab card ([`labs/agent-security-operations.md`](labs/agent-security-operations.md)) — score, gate, monitor, and retest loop for supplied agent evidence, synthetic only.
 - **Phase 4** — Public profile pages (a printable résumé/LinkedIn one-pager ships today)
 - **Validation** — collect blind human ratings; publish inter-rater agreement
 

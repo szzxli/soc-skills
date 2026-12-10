@@ -54,7 +54,7 @@ network and is not part of the install.
 
 1. Open the [live site](https://szzxli.github.io/soc-skills/web/?ref=gh-socskills) and take the self-assessment.
 2. Build evidence with the CISA KEV-driven lab cards in [`labs/`](labs/).
-3. Paste your project evidence into **Grade**, bring your own API key (it stays in your browser), and get a per-domain gap analysis with "where to learn this" links (TryHackMe, LetsDefend, CyberDefenders, BTL1, CompTIA objectives, MITRE ATT&CK).
+3. Optional: paste a write-up into **Grade** and bring your own API key (it stays in your browser) if you want a model to check the text, which the self-score cannot do. The gap list links practice (including KEV detection in soc-home-lab) and upstream learning (TryHackMe, LetsDefend, CyberDefenders, BTL1, Hack The Box, CompTIA objectives, MITRE ATT&CK).
 4. Copy the one-line summary to the top of your resume, or print the one-page summary (Résumé/LinkedIn one-pager).
 
 **Rubric version:** v1.3 (2026-10-20). Changelog in [grader/README.md](grader/README.md#versions). The stored example and sample profile were graded with v1.1; D1–D7 criteria are unchanged since then.
@@ -78,12 +78,11 @@ Result: employers fall back on lazy year-count filters, and skilled people get s
 | [TAXONOMY.md](TAXONOMY.md) | 8 skill domains × 3 levels (L1 guided / L2 independent hands-on / L3 production), D1–D6 anchored to NICE work roles Cyber Defense Analyst (PR-CDA-001) and Incident Responder (PR-CIR-001) (D7 cross-role, D8 AI agent security has no NICE mapping yet), each level with observable evidence criteria |
 | [MAPPING.md](MAPPING.md) | 5 real home-lab projects graded against the taxonomy, with cert alignment (GSEC / Security+ / OSCP — honest version) and an anti-inflation checklist |
 | [PROFILE.md](PROFILE.md) | The author's first one-page, HR-readable skill profile — linkable from a resume |
-| [PROJECT.md](PROJECT.md) | Background notes: project rationale, a possible future business model, related tools, and phased roadmap |
 | [grader/](grader/) | AI grader (rubric v1.3): executable rubric prompt + evidence-bundle harness + validation report (14/15 domains matched the **author's own** ratings of the author's own 5 projects — not independent raters; see Limitations) |
 | [intel/](intel/) | Weekly threat-intel pipeline (CISA KEV + NVD) feeding future lab cards |
 | [labs/](labs/) | CVE / KEV-driven lab cards, each with a `*-detect.py` detector (synthetic sample logs live in the companion repo, `soc-home-lab/07-kev-hunting/samples/`) |
 | [docs/cases/](docs/cases/) | Case notes: verified-fact writeups and triage checklists when there is no freely reproducible lab |
-| [web/](web/) | The static site: self-assessment, AI grading (BYOK), gap analysis with learning links, progress history with JSON export/import, résumé one-pager, verification packages — live at https://szzxli.github.io/soc-skills/web/?ref=gh-socskills |
+| [web/](web/) | The static site: key-free self-score and gap list, optional AI grading (BYOK), learning links, progress history with JSON export/import, résumé one-pager, verification packages — live at https://szzxli.github.io/soc-skills/web/?ref=gh-socskills |
 
 Companion repo with the actual labs: [szzxli/soc-home-lab](https://github.com/szzxli/soc-home-lab)
 
@@ -103,7 +102,9 @@ A verification package is the profile JSON plus a SHA-256 hash of it. A matching
 - **Evidence is taken at face value**: the grader reads what you paste; it does not run your code.
 - **Not a certification.** Advisory gap analysis only.
 
-## Help validate
+## Validation
+
+The current validation set is author-assessed (David Lee's own projects, graded with this repo's rubric). External blind reviews so far: 0.
 
 If you work in a SOC or hire for one: blind-rate a public sample evidence bundle with the rubric before looking at the AI grade, and submit your levels with the [blind rating issue form](https://github.com/szzxli/soc-skills/issues/new?template=blind-rating.yml). Protocol: [grader/HUMAN-RATING.md](grader/HUMAN-RATING.md). Ratings are public and will be published as inter-rater data.
 
@@ -118,12 +119,8 @@ If you work in a SOC or hire for one: blind-rate a public sample evidence bundle
 ## Roadmap
 
 - **Phase 1** ✅ — Taxonomy + first profile (this repo's core)
-- **Phase 2** ✅ — AI grader with validation
-- **Phase 3** — Weekly CVE-driven lab cards (threat intel → reproducible scenarios → NICE-mapped). New 2026-11-23: intent-drift ledger lab card ([`labs/intent-drift-ledger.md`](labs/intent-drift-ledger.md)) — the drift-across-turns gap the home-lab guard lists as unit U24, log-only trial, no real agent traffic scored yet. New 2026-12-07: agent security operations lab card ([`labs/agent-security-operations.md`](labs/agent-security-operations.md)) — score, gate, monitor, and retest loop for supplied agent evidence, synthetic only.
-- **Phase 4** — Public profile pages (a printable résumé/LinkedIn one-pager ships today)
-- **Validation** — collect blind human ratings; publish inter-rater agreement
-
-*Possible future (not built, no timeline):* tools that help employers review a candidate's evidence. The learner tool stays free.
+- **Phase 2** ✅ — AI grader, checked against the author's own projects
+- Lab cards and a printable résumé one-pager are in this repo; anything past that is unscheduled.
 
 ## Contributing
 
@@ -138,4 +135,8 @@ MIT — take it, adapt it, make it yours.
 
 ## Privacy
 
-Privacy: we count anonymous page views with [GoatCounter](https://www.goatcounter.com) — no cookies, no personal data, no consent banner needed. Your content never goes to the counter: anything you type, paste or upload stays in your browser (except requests you start yourself, such as an AI-grading or lookup call to a provider you choose). Exactly what is sent is documented at the top of the site's `analytics.js`.
+Privacy: we count anonymous page views with [GoatCounter](https://www.goatcounter.com) — no cookies, no personal data, no consent banner needed. Your content never goes to the counter: anything you type, paste or upload stays in your browser (except requests you start yourself, such as an AI-grading or lookup call to a provider you choose). Exactly what is sent is documented at the top of the site's `analytics.js`. The key-free score does not send what you type.
+
+## Background
+
+[PROJECT.md](PROJECT.md) keeps earlier notes on why the project exists. Read it as background; the sections above are the project.

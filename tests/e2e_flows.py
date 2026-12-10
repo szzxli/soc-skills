@@ -57,24 +57,26 @@ with sync_playwright() as p:
     n = page.locator('#ex-gaps .learn a').count()
     check(n >= 2, f'example gap analysis has learning links ({n})')
 
-    # self-assessment
-    page.evaluate("openPanel('assess')")
-    groups = page.locator('#quiz .opts')
-    for i in range(groups.count()):
-        val = ['1','0.5','0'][i % 3]
-        groups.nth(i).locator(f'button[data-v="{val}"]').click()
-    page.check('#evidence-check')
-    page.on('dialog', lambda d: d.accept())
-    page.click('#gen-btn')
-    page.wait_for_selector('#assess-gaps .learn a')
-    gaps_n = page.locator('#assess-gaps [data-learn]').count()
+    # the one self-assessment: first-screen score
+    page.evaluate("""() => {
+      const choices = ['l2','partial','none','l1','l1','l1','partial','l2'];
+      document.querySelectorAll('#first-form .fs-dom').forEach((row, i) => {
+        row.querySelector('select').value = choices[i];
+      });
+      document.getElementById('first-pledge').checked = true;
+    }""")
+    page.click('#first-score-btn')
+    page.wait_for_selector('#first-gaps .learn a')
+    check(page.evaluate("!document.getElementById('score-how').open"), 'score breakdown starts collapsed')
+    gaps_n = page.locator('#first-gaps [data-learn]').count()
     check(gaps_n >= 1, f'self-assessment gap analysis lists {gaps_n} domains with learning links')
+    page.evaluate("openPanel('assess')")
     check('complements certifications' in page.inner_text('#summary'), '30-second summary carries the complement disclaimer')
-    pr = page.locator('#assess-gaps [data-practice]')
+    pr = page.locator('#first-gaps [data-practice]')
     check(pr.count() == gaps_n, f'every gap domain has a "Practice it" line ({pr.count()})')
-    order_ok = page.evaluate("[...document.querySelectorAll('#assess-gaps [data-practice]')].every(p => p.nextElementSibling && p.nextElementSibling.matches('[data-learn]'))")
+    order_ok = page.evaluate("[...document.querySelectorAll('#first-gaps [data-practice]')].every(p => p.nextElementSibling && p.nextElementSibling.matches('[data-learn]'))")
     check(order_ok, 'lab practice links come before external platforms')
-    lab_link = page.locator('#assess-gaps [data-practice] a[href^="#lab-card-"]')
+    lab_link = page.locator('#first-gaps [data-practice] a[href^="#lab-card-"]')
     if lab_link.count():
         href = lab_link.first.get_attribute('href'); lab_link.first.click()
         check(page.evaluate(f"document.getElementById('labs').open && document.querySelector('{href}').classList.contains('open')"), f'gap link {href} opens the mapped lab card')

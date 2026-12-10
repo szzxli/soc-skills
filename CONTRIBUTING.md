@@ -15,7 +15,7 @@ The loader is the inline `GoatCounter loader` script in each page; `tests/check_
 ## Links to the other sites
 
 Links from this repo to David Lee's other sites carry a `?ref=` source tag (placed before any `#fragment`):
-`?ref=gh-socskills` from Markdown files in this repo, `?ref=socskills` from the website. Links to third-party sites are not tagged.
+`?ref=gh-socskills` from Markdown files in this repo, `?ref=soc-skills` from the website. Links to third-party sites are not tagged.
 
 ## Checks
 

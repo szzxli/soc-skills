@@ -217,14 +217,19 @@ check("Employers buy future performance" not in idx_src, "no 'Employers buy futu
 check("level-legend" in index.ids and all(t in idx_src[:hero_end] for t in ("L1+*", "L1+", "L2")), "level legend near the hero screenshot")
 gl = idx_src[hero_end:idx_src.find('<section class="panels"')]
 check("<b>NICE</b>" in gl and "<b>KEV</b>" in gl, "NICE and KEV glossed before first use")
-check("soc-home-lab/web/?ref=socskills" in gl and "where you practice" in gl, "soc-home-lab relationship line with ?ref=socskills")
-check(all(("ref=socskills" in h or "ref=soc-skills" in h) for h in index.links if "szzxli.github.io/soc-home-lab" in h), "every soc-home-lab site link carries a ref")
+check("soc-home-lab/web/?ref=soc-skills" in gl and "where you practice" in gl, "soc-home-lab relationship line with ?ref=soc-skills")
+home_lab = [h for h in index.links if "szzxli.github.io/soc-home-lab" in h]
+check(bool(home_lab), "homepage links to soc-home-lab")
+for h in home_lab:
+    ref = re.search(r"[?&]ref=([^&#]+)", h)
+    check(ref is not None and ref.group(1) == "soc-skills", f"soc-home-lab ref is soc-skills ({h})")
+check("?ref=socskills" not in idx_src and "ref=soc-skills-ai" not in idx_src, "site uses ref=soc-skills only (no socskills, no soc-skills-ai)")
 check("https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills#kev" in idx_src, "KEV detection practice links to soc-home-lab")
 check("D8:['AI agent attacks practice pack']" in idx_src, "HOMELAB_BY_DOMAIN maps D8 to the AI agent attacks practice pack")
-check("https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai" in idx_src, "D8 practice links use ?ref=soc-skills-ai exactly")
+check("https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills" in idx_src, "D8 practice links use ref=soc-skills")
 for _anchor in ["#exercise-prompt-injection", "#exercise-tool-abuse", "#exercise-unauth-rce", "#exercise-log-telemetry"]:
     check(_anchor in idx_src, f"D8 practice link anchor {_anchor} present")
-check("ai-agent-attacks.html?ref=soc-skills-ai#exercise-prompt-injection" in idx_src, "assessment starter example links to the prompt-injection exercise")
+check("ai-agent-attacks.html?ref=soc-skills#exercise-prompt-injection" in idx_src, "starter example links to the prompt-injection exercise")
 check('"domains": ["D8"]' in idx_src and "AGENT-TOOL-RCE" in idx_src, "agent-tool lab card is mapped to D8")
 check("AI security (agents, tools, and logs)" in idx_src, "D8 display name is 'AI security (agents, tools, and logs)'")
 faq_priv = re.search(r"<dt>Where does my data go\?</dt>\s*<dd>(.*?)</dd>", idx_src, re.S)
@@ -265,9 +270,17 @@ road = readme.split("## Roadmap", 1)[1].split("## ", 1)[0]
 check("Possible future" not in road and "Phase 3" not in road and "Phase 4" not in road, "roadmap merges phase 3/4 and possible-future into the short line")
 check("unscheduled" in road and "Lab cards" in road, "roadmap one-liner names what shipped and drops unscheduled ideas")
 check("External blind reviews so far: 0" in readme and "author-assessed" in readme, "README validation note is honest")
-check("External blind reviews so far: 0" in idx_src and "author-assessed" in idx_src, "site shows the same validation note")
-check('id="validation-note"' in idx_src and 'id="first-result"' in idx_src and 'id="score-rule"' in idx_src,
-      "first screen has the rule, the result, and the validation note")
+check(idx_src.count("External blind reviews so far: 0") == 1, "blind-review count appears once on the site")
+lim_at = idx_src.find('id="limitations"')
+help_at = idx_src.find('id="help-validate"')
+phrase_at = idx_src.find("External blind reviews so far: 0")
+check(lim_at != -1 and help_at != -1 and lim_at < phrase_at < help_at, "the count sits only in Limitations")
+check('id="validation-note"' not in idx_src, "first screen does not repeat the validation count")
+check('id="first-result"' in idx_src and 'id="score-rule"' in idx_src, "first screen keeps the rule and the result")
+check('<details id="score-how">' in idx_src and 'id="score-how" open' not in idx_src, "score breakdown is collapsed by default")
+result_html = idx_src[idx_src.find('id="first-result"'):idx_src.find("</details>", idx_src.find('id="score-how"'))]
+check('id="first-gaps"' in result_html and result_html.find('id="first-gaps"') < result_html.find('id="score-how"'), "gap list comes before the collapsed score table")
+check('id="quiz"' not in idx_src and 'id="gen-btn"' not in idx_src and "16-question" not in idx_src, "the 16-question self-assessment is removed")
 
 print(f"\n{'FAILED' if fails else 'OK'}: {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

@@ -82,7 +82,7 @@
       'pkg-latest': 'package-latest', 'export-hist': 'history-export',
       'grade-pkg-dl': 'grading-package-download', 'grade-pkg-copy': 'grading-package-copy' };
     if (EXPORTS[el.id]) countEvent('export-profile/' + EXPORTS[el.id]);
-    if (el.id === 'gen-btn') countEvent('profile-generate');
+    if (el.id === 'first-score-btn') countEvent('profile-generate');
     if (el.id === 'verify-btn' && filled('pkg-input')) countEvent('verify-run');
   });
 })();

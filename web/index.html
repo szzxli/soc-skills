@@ -299,6 +299,8 @@ footer .flinks a{margin:0 6px}
 #first-result{margin-top:14px}
 #first-result h3{font-size:16px;margin:12px 0 6px}
 .fs-oneline{font-family:var(--mono);background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:14px}
+.btn.hero-jump{background:var(--teal);color:#04211d}.btn.hero-jump:hover{background:#2dd4bf}
+#first-result{scroll-margin-top:66px}
 .hero-more{margin-top:14px;font-size:14px;color:#c3d2de}
 .hero-more a{color:#9fe3d9;font-weight:700}
 .valid-note a,.fs-ai a,.fs-lead a{color:var(--teal-d);font-weight:600}
@@ -325,6 +327,7 @@ footer .flinks a{margin:0 6px}
     <div class="kicker">FOR SOC JOB SEEKERS · FREE · OPEN SOURCE</div>
     <h1>Find your SOC skill gaps — from evidence.</h1>
     <p class="sub">See what you're missing for a SOC analyst role — and where to learn it. Complements Security+, BTL1 and TryHackMe.</p>
+    <div class="cta"><a class="btn hero-jump big" href="#first-score" data-count="hero-score">Score your evidence — no key ↓</a></div>
     <p class="hero-more"><a href="#example" id="hero-example" data-count="see-example">See a stored example</a></p>
     <details class="tools-more"><summary>Other tools</summary>
       <div class="cta2" aria-label="All tools">
@@ -356,7 +359,6 @@ footer .flinks a{margin:0 6px}
     <label class="fs-pledge"><input type="checkbox" id="first-pledge">
       <span><b>Evidence pledge:</b> every guided, partial, or independent answer above is backed by something you could show — code, a filled report, or run records. “I read about it” does not count. Leave this unchecked and any L2 claim is downgraded to L1+*.</span></label>
     <div class="fs-actions"><button type="button" class="btn primary big" id="first-score-btn">See my gaps</button></div>
-    <p class="fs-ai" id="ai-optional">Optional second step: <a href="#grade">AI grading</a> (your own API key) reads a write-up and can downgrade a claim the text does not support — this score only applies the rubric to what you report.</p>
     <p id="first-status" class="fs-status" role="status"></p>
     <div id="first-result" hidden>
       <h3>Your levels</h3>
@@ -367,6 +369,7 @@ footer .flinks a{margin:0 6px}
       <div id="first-gaps"></div>
       <p class="fs-lead" style="margin-top:10px"><a href="#results">Résumé summary, badge, and export</a> · <a href="#labs">Build the missing evidence</a></p>
     </div>
+    <p class="fs-ai" id="ai-optional">Optional second step: <a href="#grade">AI grading</a> (your own API key) reads a write-up and can downgrade a claim the text does not support — this score only applies the rubric to what you report.</p>
     <p class="valid-note" id="validation-note">Validation: the current set is author-assessed (David Lee). External blind reviews so far: 0. Practitioners can submit one with the <a href="https://github.com/szzxli/soc-skills/issues/new?template=blind-rating.yml">blind rating issue template</a>.</p>
   </div>
 </div>
@@ -684,7 +687,7 @@ document.getElementById("buglink").addEventListener("click", function (e) {
     }
     ls = "~" + (b / 1024).toFixed(1) + " KB";
   } catch (err) {}
-  var body = "## Environment\n- App version: v31 (web)\n- User agent: " + ua
+  var body = "## Environment\n- App version: v32 (web)\n- User agent: " + ua
     + "\n- localStorage used: " + ls
     + "\n\n## What happened\n\n\n## Steps to reproduce\n\n\n## Expected\n";
   location.href = "https://github.com/szzxli/soc-skills/issues/new?title="

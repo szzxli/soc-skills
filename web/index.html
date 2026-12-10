@@ -943,7 +943,7 @@ function buildOnePagerHtml(entry){
     'Rubric: github.com/szzxli/soc-skills</div></body></html>';
 }
 function openOnePager(entry, statusEl){
-  if(!entry){ statusEl.textContent = 'Generate a profile first.'; statusEl.style.color = 'var(--red)'; return; }
+  if(!entry){ statusEl.textContent = 'Score your evidence first (See my gaps).'; statusEl.style.color = 'var(--red)'; return; }
   const html = buildOnePagerHtml(entry);
   const url = URL.createObjectURL(new Blob([html], {type:'text/html'}));
   const w = window.open(url, '_blank');
@@ -1068,7 +1068,7 @@ function renderHistory(){
   const chart = document.getElementById('velocity-chart');
   const list = document.getElementById('history-list');
   if(hist.length===0){
-    line.textContent = 'No saved assessments yet — generate a profile above to start your curve.';
+    line.textContent = 'No saved assessments yet — score your evidence above to start your curve.';
     chart.innerHTML=''; list.innerHTML='';
     return;
   }
@@ -1210,18 +1210,18 @@ function latestHistoryEntry(){ const h = loadHist(); return h.length ? h[h.lengt
 const pkgStatusEl = document.getElementById('pkg-status');
 document.getElementById('pkg-dl').addEventListener('click', ()=>{
   const e = latestHistoryEntry();
-  if(!e){ pkgStatusEl.textContent = 'Generate a profile first.'; pkgStatusEl.style.color = 'var(--red)'; return; }
+  if(!e){ pkgStatusEl.textContent = 'Score your evidence first (See my gaps).'; pkgStatusEl.style.color = 'var(--red)'; return; }
   deliverPackage(payloadFromHistoryEntry(e), 'soc-skills-verification-package.json', pkgStatusEl, 'download');
 });
 document.getElementById('pkg-copy').addEventListener('click', ()=>{
   const e = latestHistoryEntry();
-  if(!e){ pkgStatusEl.textContent = 'Generate a profile first.'; pkgStatusEl.style.color = 'var(--red)'; return; }
+  if(!e){ pkgStatusEl.textContent = 'Score your evidence first (See my gaps).'; pkgStatusEl.style.color = 'var(--red)'; return; }
   deliverPackage(payloadFromHistoryEntry(e), 'soc-skills-verification-package.json', pkgStatusEl, 'copy');
 });
 document.getElementById('pkg-latest').addEventListener('click', ()=>{
   const st = document.getElementById('hist-io-status');
   const e = latestHistoryEntry();
-  if(!e){ st.textContent = 'No saved assessments yet — generate a profile first.'; st.style.color = 'var(--red)'; return; }
+  if(!e){ st.textContent = 'No saved assessments yet — score your evidence first.'; st.style.color = 'var(--red)'; return; }
   deliverPackage(payloadFromHistoryEntry(e), 'soc-skills-verification-package.json', st, 'download');
 });
 document.getElementById('onepager-btn').addEventListener('click', ()=>openOnePager(latestHistoryEntry(), document.getElementById('onepager-status')));

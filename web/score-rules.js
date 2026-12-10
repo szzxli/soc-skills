@@ -1,5 +1,5 @@
 /* Client-side scoring for the key-free self-assessment.
-   Same level rules as the 16-question quiz. No network. No user text enters this file's functions
+   Same level rules as the first-screen score. No network. No user text enters this file's functions
    except as numbers the page already mapped (0 / 0.5 / 1) plus the pledge flag. */
 (function (root) {
   function levelOf(s, pledged) {

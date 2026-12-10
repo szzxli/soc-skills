@@ -139,12 +139,17 @@ async function browserPath() {
     });
     document.getElementById('first-pledge').checked = true;
     document.getElementById('first-score-btn').click();
-    const text = document.getElementById('first-result').innerText;
+    const result = document.getElementById('first-result');
+    const how = document.getElementById('score-how');
+    const text = result.innerText;
+    const full = result.textContent;
     return {
-      shown: !document.getElementById('first-result').hidden && text.length > 40,
-      hasSentinel: text.indexOf(${JSON.stringify(SENTINEL)}) !== -1,
-      hasHow: text.indexOf('How this score was computed') !== -1 && text.indexOf('Yes (1)') !== -1,
-      hasL2: text.indexOf('D1') !== -1 && /\\bL2\\b/.test(text),
+      shown: !result.hidden && text.length > 40,
+      hasSentinel: full.indexOf(${JSON.stringify(SENTINEL)}) !== -1,
+      gapsFirst: result.innerHTML.indexOf('id="first-gaps"') < result.innerHTML.indexOf('id="score-how"') || (document.getElementById('first-gaps').compareDocumentPosition(how) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      howCollapsed: !!how && !how.open && how.querySelector('summary').textContent.indexOf('How this score was computed') !== -1,
+      hasHow: how.textContent.indexOf('Yes (1)') !== -1,
+      hasL2: /\\bL2\\b/.test(text) && full.indexOf('D1') !== -1,
       search: location.search,
       href: location.href
     };
@@ -168,7 +173,9 @@ async function main() {
     const { value, requests } = await browserPath(pageUrl);
     assert.strictEqual(value.shown, true, 'key-free result is shown');
     assert.strictEqual(value.hasSentinel, true, 'result quotes the self-reported evidence');
-    assert.strictEqual(value.hasHow, true, 'result shows how the score was computed');
+    assert.strictEqual(value.gapsFirst, true, 'gap list comes before the score breakdown');
+    assert.strictEqual(value.howCollapsed, true, 'score breakdown starts collapsed');
+    assert.strictEqual(value.hasHow, true, 'collapsed breakdown still contains the arithmetic');
     assert.strictEqual(value.hasL2, true, 'pledged L2 evidence scores L2');
     assert.ok(value.search.indexOf(SENTINEL) === -1, 'sentinel must not be placed in the URL');
     const leaked = requests.filter((r) => (r.url + '\n' + r.postData + '\n' + r.headers).indexOf(SENTINEL) !== -1);

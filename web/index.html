@@ -297,6 +297,8 @@ footer .flinks a{margin:0 6px}
 .fs-actions{margin-top:14px}
 .fs-status{min-height:1.2em;font-size:13px;margin:8px 0 0}
 #first-result{margin-top:14px}
+#score-how{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+#score-how>summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--teal-d)}
 #first-result h3{font-size:16px;margin:12px 0 6px}
 .fs-oneline{font-family:var(--mono);background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:14px}
 .btn.hero-jump{background:var(--teal);color:#04211d}.btn.hero-jump:hover{background:#2dd4bf}
@@ -331,7 +333,7 @@ footer .flinks a{margin:0 6px}
     <p class="hero-more"><a href="#example" id="hero-example" data-count="see-example">See a stored example</a></p>
     <details class="tools-more"><summary>Other tools</summary>
       <div class="cta2" aria-label="All tools">
-      <a href="#assess" data-count="hero-assess"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Self-assess</a>
+      <a href="#first-score" data-count="hero-assess"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Self-assess</a>
       <a href="#grade" data-count="grade-own-cta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/></svg>Grade evidence</a>
       <a href="verify.html" data-count="hero-verify"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verify</a>
       <a href="#progress" data-count="hero-export"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Export</a>
@@ -355,6 +357,7 @@ footer .flinks a{margin:0 6px}
     <h2>Score your evidence — no API key</h2>
     <p class="fs-lead">Pick the evidence you can show for each domain. The level is a fixed rule against the public rubric (the same L1 / L2 bars as the taxonomy). Your answers stay in this browser; this step does not send them anywhere.</p>
     <p class="fs-rule" id="score-rule">Scoring rule: No evidence maps to L1 No (0) and L2 No (0) → —. Guided maps to L1 Yes (1) and L2 No (0) → L1. Partial maps to L1 Yes (1) and L2 Partially (0.5) → L1+. Independent maps to L1 Yes (1) and L2 Yes (1) → L2 if you sign the evidence pledge, otherwise L1+*. L3 is never awarded. The result repeats this arithmetic for every domain, with the criterion text it was scored against.</p>
+    <p class="fs-lead">New to D8 AI security? <a href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills#exercise-prompt-injection" target="_blank" rel="noopener" data-count="open-ai-practice">See an example: spot prompt-injection signs in a short synthetic log</a>. Thinking about reporting a real AI bug? <a href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html?ref=soc-skills" target="_blank" rel="noopener" data-count="open-bounty-scope">Read the authorized-disclosure and bounty scope guide</a>.</p>
     <div id="first-form"></div>
     <label class="fs-pledge"><input type="checkbox" id="first-pledge">
       <span><b>Evidence pledge:</b> every guided, partial, or independent answer above is backed by something you could show — code, a filled report, or run records. “I read about it” does not count. Leave this unchecked and any L2 claim is downgraded to L1+*.</span></label>
@@ -363,14 +366,15 @@ footer .flinks a{margin:0 6px}
     <div id="first-result" hidden>
       <h3>Your levels</h3>
       <p class="fs-oneline" id="first-oneline"></p>
-      <h3>How this score was computed</h3>
-      <div id="first-trace"></div>
       <h3>Gap list</h3>
       <div id="first-gaps"></div>
-      <p class="fs-lead" style="margin-top:10px"><a href="#results">Résumé summary, badge, and export</a> · <a href="#labs">Build the missing evidence</a></p>
+      <details id="score-how">
+        <summary>How this score was computed</summary>
+        <div id="first-trace"></div>
+      </details>
+      <p class="fs-lead" style="margin-top:10px"><a href="#assess">Résumé summary, badge, and export</a> · <a href="#labs">Build the missing evidence</a></p>
     </div>
     <p class="fs-ai" id="ai-optional">Optional second step: <a href="#grade">AI grading</a> (your own API key) reads a write-up and can downgrade a claim the text does not support — this score only applies the rubric to what you report.</p>
-    <p class="valid-note" id="validation-note">Validation: the current set is author-assessed (David Lee). External blind reviews so far: 0. Practitioners can submit one with the <a href="https://github.com/szzxli/soc-skills/issues/new?template=blind-rating.yml">blind rating issue template</a>.</p>
   </div>
 </div>
 </div>
@@ -382,24 +386,14 @@ footer .flinks a{margin:0 6px}
     <div class="step"><div class="snum">2</div><h3>Build evidence</h3><p>Work a lab card built from a CVE (KEV-listed cases first): mechanics → repro → detection → remediation. Cards are mapped to the skill domains.</p><a href="#labs" data-count="hero-labs">Browse lab cards →</a></div>
     <div class="step"><div class="snum">3</div><h3>Optional: AI grade</h3><p>Paste a write-up and bring your own API key if you want a model to check the text, which a self-report cannot do. Then track progress over time.</p><a href="#grade" data-count="grade-own-cta">Grade evidence →</a></div>
   </div>
-  <p class="gloss"><b>NICE</b> = the NIST NICE Workforce Framework for Cybersecurity; D1–D7 are mapped to it (D8 has no direct mapping yet). <b>KEV</b> = CISA's Known Exploited Vulnerabilities catalog. <a href="https://szzxli.github.io/soc-home-lab/web/?ref=socskills" data-count="open-soc-home-lab">soc-home-lab</a> is where you practice (full labs with logs and detection scripts); soc-skills is where you assess and grade what you did.</p>
+  <p class="gloss"><b>NICE</b> = the NIST NICE Workforce Framework for Cybersecurity; D1–D7 are mapped to it (D8 has no direct mapping yet). <b>KEV</b> = CISA's Known Exploited Vulnerabilities catalog. <a href="https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills" data-count="open-soc-home-lab">soc-home-lab</a> is where you practice (full labs with logs and detection scripts); soc-skills is where you assess and grade what you did.</p>
 </div></section>
 
 <section class="panels" aria-label="Tools and details"><div class="wrap">
 <details class="panel" id="assess">
-  <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span class="ptxt"><span class="pk">01 · ASSESS</span><h2>Self-assessment</h2></span><span class="phint">No key</span><span class="pchev" aria-hidden="true"></span></summary>
+  <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span class="ptxt"><span class="pk">01 · PROFILE</span><h2>Résumé and export</h2></span><span class="phint">After you score</span><span class="pchev" aria-hidden="true"></span></summary>
   <div class="pbody">
-  <p class="lead">Same rubric as the score on the first screen, one question at a time. Answer honestly — the honesty check at the end downgrades anything you can't evidence. No API key.</p>
-  <p style="font-size:13.5px;color:var(--soft);margin-top:6px">New to D8 AI security? <a href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai#exercise-prompt-injection" target="_blank" rel="noopener" data-count="open-ai-practice">See an example: spot prompt-injection signs in a short synthetic log</a>. Thinking about reporting a real AI bug? <a href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html?ref=soc-skills-ai" target="_blank" rel="noopener" data-count="open-bounty-scope">Read the authorized-disclosure and bounty scope guide</a>.</p>
-  <div class="card" id="quiz"></div>
-  <div class="honesty">
-    <label><input type="checkbox" id="evidence-check" style="margin-top:4px">
-    <span><b>Evidence pledge:</b> every "Yes" above is backed by observable evidence — code, a filled report, or run records. Blank templates and "I read about it" don't count.</span></label>
-  </div>
-  <div style="text-align:center;margin-top:20px">
-    <button class="btn primary" id="gen-btn" style="font-size:16px">Generate my profile</button>
-    <p style="font-size:12.5px;color:var(--soft);margin-top:8px">Scoring: Yes = 1 pt, Partially = 0.5 pts per question — partial progress counts, even before you level up.</p>
-  </div>
+  <p class="lead">One self-assessment, on the first screen. This section is the résumé summary, badge, one-pager, and verification package for that score. <a href="#first-score">Score your evidence</a>.</p>
 
   <div id="results">
     <h2 style="margin-top:40px">Your profile</h2>
@@ -409,11 +403,6 @@ footer .flinks a{margin:0 6px}
       <h3 style="margin-bottom:4px">Multi-hat readiness matrix</h3>
       <p style="font-size:13px;color:var(--soft)">A portfolio of proven skills, not a portfolio of badges. How many hats can you wear — at a glance.</p>
       <table class="matrix" id="matrix"></table>
-    </div>
-    <div class="card" id="assess-how-card">
-      <h3 style="margin-bottom:4px">How each score was computed</h3>
-      <p style="font-size:13px;color:var(--soft)">The rule above, applied to your answers. L3 is never awarded.</p>
-      <div id="assess-how"></div>
     </div>
     <div class="card" id="assess-gaps-card">
       <h3 style="margin-bottom:4px">Gap analysis — what's missing for a SOC role</h3>
@@ -451,7 +440,7 @@ footer .flinks a{margin:0 6px}
   <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 14h9"/></svg><span class="ptxt"><span class="pk">02 · BUILD EVIDENCE</span><h2>CVE lab cards <span class="pill-new">NEW</span></h2></span><span class="phint">Weekly</span><span class="pchev" aria-hidden="true"></span></summary>
   <div class="pbody">
   <p class="lead">Weekly vulnerability-driven challenges: mechanics → repro → detection → remediation. Built from public CVE data; every card is original work. Tap a card for the full brief.</p>
-  <p class="rel"><a href="https://szzxli.github.io/soc-home-lab/web/?ref=socskills" data-count="open-soc-home-lab">soc-home-lab</a> is where you practice: full labs with sample logs and detection scripts. soc-skills is where you assess and grade the evidence. Each card below lists the skill domains it maps to.</p>
+  <p class="rel"><a href="https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills" data-count="open-soc-home-lab">soc-home-lab</a> is where you practice: full labs with sample logs and detection scripts. soc-skills is where you assess and grade the evidence. Each card below lists the skill domains it maps to.</p>
   <div class="dgrid" id="lab-grid"></div>
   <p style="text-align:center;font-size:13.5px;margin-top:14px">Worked a card? <a href="#grade"><b>Grade your evidence with AI</b></a> — the grader only credits what you can show.</p>
   <p style="text-align:center;font-size:13px;color:var(--soft);margin-top:8px">New cards land weekly from the <a href="https://github.com/szzxli/soc-skills/tree/main/intel">intel feed</a> (CISA KEV first).</p>
@@ -585,7 +574,7 @@ footer .flinks a{margin:0 6px}
     <li><b>Show it, don't claim it:</b> a résumé one-liner, a printable one-pager, and a hash-checked profile file (it proves the file is unchanged, not that it's true). Runs in your browser — no soc&#8209;skills account needed.</li>
   </ul>
   <div class="cta" style="margin:8px 0"><a class="btn primary" href="#example" data-count="about-see-example">See an example profile</a><a class="btn ghost-l" href="#grade" data-count="grade-own-cta">Grade your own (free key)</a></div>
-  <p class="honest-l">Start with the <a href="#first-score">key-free score</a> on the first screen, or the <a href="#assess">16-question self-assessment</a>. Not a certification; not affiliated with or endorsed by NIST, NICE or any employer.</p>
+  <p class="honest-l">Start with the <a href="#first-score">key-free score</a> on the first screen. Not a certification; not affiliated with or endorsed by NIST, NICE or any employer.</p>
   <div class="stats-l">
   <div class="stat"><b>8</b><span>SKILL DOMAINS</span><small>public rubric, NICE-anchored</small></div>
   <div class="stat"><b>3</b><span>LEVELS</span><small>L1 · L2 · L3 (never self-awarded)</small></div>
@@ -634,7 +623,7 @@ footer .flinks a{margin:0 6px}
     <dt>Is this a certification?</dt>
     <dd>No. Grading is advisory and evidence-based. soc-skills is not affiliated with or endorsed by NIST, NICE, CompTIA, Security Blue Team, TryHackMe, Hack The Box or any employer. L3 (production) is never self-awarded.</dd>
     <dt>Do I need an account or an API key?</dt>
-    <dd>No account, ever. The score on the first screen, the example, the 16-question self-assessment, the lab cards and the Verify page need no key. Only optional live AI grading needs your own key — free OpenRouter models cost $0.</dd>
+    <dd>No account, ever. The score on the first screen, the example, the lab cards and the Verify page need no key. Only optional live AI grading needs your own key — free OpenRouter models cost $0.</dd>
     <dt>Where does my data go?</dt>
     <dd>It stays in your browser, and history stays on this device — except when you click Grade: then your evidence (and your key) are sent to the model provider you picked. Free models may log or retain prompts, so check that provider's policy before pasting anything sensitive. Page views are counted anonymously with GoatCounter — no cookies, and nothing you type.</dd>
     <dt>What do the levels mean?</dt>
@@ -687,7 +676,7 @@ document.getElementById("buglink").addEventListener("click", function (e) {
     }
     ls = "~" + (b / 1024).toFixed(1) + " KB";
   } catch (err) {}
-  var body = "## Environment\n- App version: v32 (web)\n- User agent: " + ua
+  var body = "## Environment\n- App version: v33 (web)\n- User agent: " + ua
     + "\n- localStorage used: " + ls
     + "\n\n## What happened\n\n\n## Steps to reproduce\n\n\n## Expected\n";
   location.href = "https://github.com/szzxli/soc-skills/issues/new?title="
@@ -697,7 +686,7 @@ document.getElementById("buglink").addEventListener("click", function (e) {
 
 <footer><div class="wrap">
   <p style="font-family:var(--mono);color:#fff;margin-bottom:6px">soc-skills</p>
-  <p class="flinks" style="margin-bottom:6px"><a href="#example">Demo</a>·<a href="#assess">Assess</a>·<a href="#grade">Grade</a>·<a href="#labs">Labs</a>·<a href="#progress">Progress</a>·<a href="verify.html">Verify</a>·<a href="#domains">Domains</a>·<a href="#sample">Sample</a>·<a href="#validity">Limitations</a>·<a href="#faq">FAQ</a>·<a href="#support">Support</a></p>
+  <p class="flinks" style="margin-bottom:6px"><a href="#example">Demo</a>·<a href="#first-score">Assess</a>·<a href="#grade">Grade</a>·<a href="#labs">Labs</a>·<a href="#progress">Progress</a>·<a href="verify.html">Verify</a>·<a href="#domains">Domains</a>·<a href="#sample">Sample</a>·<a href="#validity">Limitations</a>·<a href="#faq">FAQ</a>·<a href="#support">Support</a></p>
   <p>MIT licensed · <a href="https://github.com/szzxli/soc-skills">GitHub</a> · <a href="#support">Support</a> · Evidence over pedigree.</p>
   <p style="font-size:12px;margin-top:6px">Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at). Nothing you type or paste is ever sent to it; your evidence and API key stay in your browser (grading sends them only to the API provider you choose).</p>
 </div></footer>
@@ -783,8 +772,6 @@ const DOMAINS = [
      'L2: end-to-end triage of agent/tool abuse and AI-tooling vulnerabilities with evidence-backed findings; log/telemetry protection and lifecycle governance applied (evaluation gates, least privilege, independent evaluation, revocation on decommission).',
      'L3: security operations for production agent fleets (not self-awarded).']},
 ];
-const state = DOMAINS.map(()=>({l1:null,l2:null}));
-
 // ---- Where to learn: per-domain links to free or well-known resources.
 // Every URL is checked for HTTP 200 (tests/check_links.py). soc-skills is not
 // affiliated with any of these providers.
@@ -853,7 +840,7 @@ function badgeMarkdownFor(levels){
 // Gap → practice: lab cards on this site mapped to the domain first, then soc-home-lab projects
 // (per MAPPING.md), then external platforms (learnHtml). KEV detection practice is the sister
 // project soc-home-lab. TryHackMe, Hack The Box and BTL1 stay upstream learning links.
-const HOMELAB_URL = 'https://szzxli.github.io/soc-home-lab/web/?ref=socskills#labs';
+const HOMELAB_URL = 'https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills#labs';
 const KEV_PRACTICE_URL = 'https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills#kev';
 const HOMELAB_BY_DOMAIN = {D1:['01 mini-SOC'], D2:['02 IOC analyzer'], D3:['01 mini-SOC','03 phishing lab'],
   D4:['03 phishing lab'], D5:['04 ELF triage'], D6:['01 mini-SOC'], D7:['02 IOC analyzer','04 ELF triage'],
@@ -865,7 +852,7 @@ const PROJECT_LINKS = {
   '04 ELF triage': 'https://github.com/szzxli/soc-home-lab/tree/main/04-rea-triage'
 };
 // D8 gaps go straight to the matching exercise in the soc-home-lab AI agent attacks pack.
-const AI_PRACTICE_URL = 'https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai';
+const AI_PRACTICE_URL = 'https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills';
 const D8_PRACTICE = [['Spot prompt-injection signs in logs','#exercise-prompt-injection'],
   ['Triage AI agent / tool abuse','#exercise-tool-abuse'],
   ['Triage vulnerabilities in AI tooling','#exercise-unauth-rce'],
@@ -972,28 +959,6 @@ function openOnePager(entry, statusEl){
   setTimeout(()=>URL.revokeObjectURL(url), 60000);
 }
 
-// Build quiz
-const quiz = document.getElementById('quiz');
-DOMAINS.forEach((d,i)=>{
-  const div = document.createElement('div');
-  div.className = 'domain-q';
-  div.innerHTML = `<h3><span class="did">${d.id}</span>${d.name}</h3>
-    <div class="q"><span class="lv lv1">L1</span>${d.q1}</div><div class="opts" data-d="${i}" data-q="l1">
-      <button data-v="1" aria-pressed="false">Yes</button><button data-v="0.5" aria-pressed="false">Partially</button><button data-v="0" aria-pressed="false">No</button></div>
-    <div class="q"><span class="lv lv2">L2</span>${d.q2}</div><div class="opts" data-d="${i}" data-q="l2">
-      <button data-v="1" aria-pressed="false">Yes</button><button data-v="0.5" aria-pressed="false">Partially</button><button data-v="0" aria-pressed="false">No</button></div>`;
-  quiz.appendChild(div);
-});
-quiz.addEventListener('click', e=>{
-  const b = e.target.closest('button'); if(!b) return;
-  const box = b.parentElement;
-  const i = +box.dataset.d, q = box.dataset.q;
-  state[i][q] = parseFloat(b.dataset.v);
-  box.querySelectorAll('button').forEach(x=>{x.className='';x.setAttribute('aria-pressed','false');});
-  b.className = b.dataset.v==='1'?'sel-yes':b.dataset.v==='0.5'?'sel-part':'sel-no';
-  b.setAttribute('aria-pressed','true');
-});
-
 // Build domain cards (GIAC focus-area pattern)
 const dg = document.getElementById('domain-grid');
 DOMAINS.forEach(d=>{
@@ -1058,15 +1023,6 @@ Note: self-assessed gap analysis — complements certifications, doesn't replace
   saveHist(hist);
   renderHistory();
 }
-document.getElementById('gen-btn').addEventListener('click', ()=>{
-  const pledged = document.getElementById('evidence-check').checked;
-  const levels = state.map(s=>levelOf(s, pledged));
-  if(levels.some(l=>l===null)){ alert('Please answer all 16 questions first.'); return; }
-  const answers = state.map(s=>[s.l1,s.l2]).flat();
-  document.getElementById('assess-how').innerHTML = howBlock(DOMAINS.map((d,i)=>howFor(d, state[i], pledged, '')));
-  showProfile(levels, pledged, answers);
-  if(!pledged) alert('Evidence pledge unchecked: all L2 answers were downgraded to L1+*. Check the pledge if every "Yes" has real evidence.');
-});
 document.getElementById('copy-btn').addEventListener('click', ()=>{
   navigator.clipboard.writeText(document.getElementById('summary').textContent)
     .then(()=>{document.getElementById('copy-btn').textContent='Copied!';setTimeout(()=>document.getElementById('copy-btn').textContent='Copy summary',1500);});
@@ -1808,8 +1764,8 @@ renderExample(exCurrent.id);
     const result = document.getElementById('first-result');
     document.getElementById('first-oneline').textContent = oneLinerFor(levels, pledged);
     document.getElementById('first-trace').innerHTML = howBlock(traces);
+    document.getElementById('score-how').open = false;
     renderAssessGaps(levels, document.getElementById('first-gaps'));
-    document.getElementById('assess-how').innerHTML = howBlock(traces);
     result.hidden = false;
     status.textContent = pledged ? 'Scored in this browser. Nothing was sent.' : 'Scored in this browser. Evidence pledge unchecked, so any L2 claim is L1+*. Nothing was sent.';
     status.style.color = 'var(--soft)';

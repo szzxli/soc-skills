@@ -9,7 +9,7 @@ limitations / help-validate / gap-analysis / one-pager features exist; and runs
 the verify-lib unit tests with node (tests/test_verify_lib.js). Exits 1 on any
 failure. It does not run a browser or touch the network (see check_links.py).
 """
-import json, re, shutil, subprocess, sys
+import json, re, shutil, struct, subprocess, sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -44,9 +44,15 @@ analytics = (WEB / "analytics.js").read_text(encoding="utf-8")
 sw = (WEB / "sw.js").read_text(encoding="utf-8")
 
 # 1. Main CTAs on the homepage
+hero_end_early = idx_src.find('<section class="how-steps"')
+score_btn = index.ids.get("first-score-btn")
+check(score_btn is not None and score_btn[0] == "button" and "btn primary" in score_btn[1].get("class", ""),
+      "hero primary control is the key-free score button")
+check(idx_src.find('id="first-score-btn"') != -1 and idx_src.find('id="first-score-btn"') < hero_end_early,
+      "key-free score button sits on the first screen (inside the hero)")
 cta = index.ids.get("hero-example")
 check(cta is not None and cta[1].get("href") == "#example" and cta[1].get("data-count") == "see-example",
-      "hero primary CTA #hero-example -> #example (keyless demo, counts see-example)")
+      "stored example link #hero-example -> #example (counts see-example)")
 for href in ["#assess", "#grade", "verify.html", "#progress", "#labs"]:
     check(href in index.links, f"homepage links to {href}")
 check(any(a.get("data-count") == "grade-own-cta" for _, a in index.ids.values()) or 'data-count="grade-own-cta"' in idx_src,
@@ -100,6 +106,17 @@ check(pkg.get("type") == "soc-skills-verification-package" and re.fullmatch(r"[0
 
 # 7. Honest verification wording (site + docs): no "tamper-evident"/"untampered"
 ver_src = (WEB / "verify.html").read_text(encoding="utf-8")
+og_url = "https://szzxli.github.io/soc-skills/web/img/og.png"
+for page, src in [("index", idx_src), ("verify", ver_src)]:
+    check(src.count(f'property="og:image" content="{og_url}"') == 1, f"{page}.html og:image is the site PNG")
+    check(src.count(f'name="twitter:image" content="{og_url}"') == 1, f"{page}.html twitter:image is the site PNG")
+    check("opengraph.githubassets.com" not in src, f"{page}.html does not use the generic GitHub og image")
+og_path = WEB / "img" / "og.png"
+check(og_path.exists(), "web/img/og.png is committed")
+if og_path.exists():
+    raw = og_path.read_bytes()
+    wh = struct.unpack(">II", raw[16:24]) if raw[12:16] == b"IHDR" else (0, 0)
+    check(wh == (1200, 627), f"og.png is 1200x627 (got {wh[0]}x{wh[1]})")
 lib_src = (WEB / "verify-lib.js").read_text(encoding="utf-8")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for name, txt in [("index.html", idx_src), ("verify.html", ver_src), ("verify-lib.js", lib_src), ("README.md", readme)]:
@@ -201,7 +218,8 @@ check("level-legend" in index.ids and all(t in idx_src[:hero_end] for t in ("L1+
 gl = idx_src[hero_end:idx_src.find('<section class="panels"')]
 check("<b>NICE</b>" in gl and "<b>KEV</b>" in gl, "NICE and KEV glossed before first use")
 check("soc-home-lab/web/?ref=socskills" in gl and "where you practice" in gl, "soc-home-lab relationship line with ?ref=socskills")
-check(all(("ref=socskills" in h or "ref=soc-skills-ai" in h) for h in index.links if "szzxli.github.io/soc-home-lab" in h), "every soc-home-lab site link carries ?ref=socskills or ?ref=soc-skills-ai")
+check(all(("ref=socskills" in h or "ref=soc-skills" in h) for h in index.links if "szzxli.github.io/soc-home-lab" in h), "every soc-home-lab site link carries a ref")
+check("https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills#kev" in idx_src, "KEV detection practice links to soc-home-lab")
 check("D8:['AI agent attacks practice pack']" in idx_src, "HOMELAB_BY_DOMAIN maps D8 to the AI agent attacks practice pack")
 check("https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai" in idx_src, "D8 practice links use ?ref=soc-skills-ai exactly")
 for _anchor in ["#exercise-prompt-injection", "#exercise-tool-abuse", "#exercise-unauth-rce", "#exercise-log-telemetry"]:
@@ -225,12 +243,31 @@ loaders = [re.findall(r"<script>/\* GoatCounter loader:.*?</script>", t, re.S) f
 check(all(len(l) == 1 for l in loaders) and len({l[0] for l in loaders}) == 1, "every page loads GoatCounter only via the same test-visit guard")
 check(not any(re.search(r'<script[^>]*data-goatcounter=[^>]*src="https://gc\.zgo\.at/count\.js"', t) for t in gl_pages), "no static count.js tag bypasses the guard")
 check("if (window.gcSkip) return;" in analytics, "analytics.js events respect the test-visit guard")
-check(all("ref=gh-socskills" in u for u in re.findall(r"https://szzxli\.github\.io/[^\s)\]>\"']+", readme)), "README links to the site carry ?ref=gh-socskills")
+check(all("ref=gh-socskills" in u for u in re.findall(r"https://szzxli\.github\.io/soc-skills/[^\s)\]>\"']+", readme)), "README links to the site carry ?ref=gh-socskills")
 check((ROOT / "CONTRIBUTING.md").exists() and "?nocount=1" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8"), "CONTRIBUTING documents testing with ?nocount=1")
 
 if node:
     r = subprocess.run([node, str(ROOT / "tests" / "test_goatcounter_guard.js")], capture_output=True, text=True)
     check(r.returncode == 0, "goatcounter guard logic (node): " + ((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:]])[-1]))
+    r = subprocess.run([node, str(ROOT / "tests" / "test_nokey_no_exfil.js")], capture_output=True, text=True)
+    tail = ((r.stdout + r.stderr).strip().splitlines() or ["(no output)"])[-1]
+    check(r.returncode == 0, "key-free path sends no user input (node): " + tail)
+    if r.returncode != 0:
+        print((r.stdout + r.stderr)[-2000:])
+
+# 13. README: validation honesty, roadmap collapsed, business-model note not in the contents table
+contents = readme.split("## What this repo contains", 1)[1].split("## ", 1)[0]
+check("business model" not in contents.lower(), "contents table does not lead with a business model")
+check("PROJECT.md" not in contents, "PROJECT.md is not a contents-table row")
+check(readme.rstrip().endswith("are the project.") or "## Background" in readme.split("## Privacy", 1)[-1],
+      "PROJECT.md is background after the main README sections")
+road = readme.split("## Roadmap", 1)[1].split("## ", 1)[0]
+check("Possible future" not in road and "Phase 3" not in road and "Phase 4" not in road, "roadmap merges phase 3/4 and possible-future into the short line")
+check("unscheduled" in road and "Lab cards" in road, "roadmap one-liner names what shipped and drops unscheduled ideas")
+check("External blind reviews so far: 0" in readme and "author-assessed" in readme, "README validation note is honest")
+check("External blind reviews so far: 0" in idx_src and "author-assessed" in idx_src, "site shows the same validation note")
+check('id="validation-note"' in idx_src and 'id="first-result"' in idx_src and 'id="score-rule"' in idx_src,
+      "first screen has the rule, the result, and the validation note")
 
 print(f"\n{'FAILED' if fails else 'OK'}: {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

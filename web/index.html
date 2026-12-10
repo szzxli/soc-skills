@@ -11,12 +11,16 @@
 <meta property="og:title" content="soc-skills — Free SOC Skill Gap Analysis from Your Lab Evidence">
 <meta property="og:description" content="Free, open-source SOC skill gap analysis. Grade your real lab evidence against a public NIST NICE-mapped rubric, see what you're missing for a SOC analyst role, and where to learn it. Complements certs like Security+, CySA+ and BTL1.">
 <meta property="og:url" content="https://szzxli.github.io/soc-skills/web/">
-<meta property="og:image" content="https://opengraph.githubassets.com/1/szzxli/soc-skills">
+<meta property="og:image" content="https://szzxli.github.io/soc-skills/web/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="soc-skills — Find your SOC skill gaps from evidence.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="soc-skills — Free SOC Skill Gap Analysis from Your Lab Evidence">
 <meta name="twitter:description" content="Free, open-source SOC skill gap analysis. Grade your real lab evidence against a public NIST NICE-mapped rubric, see what you're missing for a SOC analyst role, and where to learn it. Complements certs like Security+, CySA+ and BTL1.">
-<meta name="twitter:image" content="https://opengraph.githubassets.com/1/szzxli/soc-skills">
+<meta name="twitter:image" content="https://szzxli.github.io/soc-skills/web/img/og.png">
+<meta name="twitter:image:alt" content="soc-skills — Find your SOC skill gaps from evidence.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,7 +31,7 @@
   "description": "Open-source, browser-based SOC analyst skill assessment: self-assessment, an AI grader that scores your project evidence against a public NIST NICE-mapped rubric (bring your own API key), and CISA KEV-driven lab cards.",
   "operatingSystem": "Any (web browser)",
   "url": "https://szzxli.github.io/soc-skills/web/",
-  "image": "https://opengraph.githubassets.com/1/szzxli/soc-skills",
+  "image": "https://szzxli.github.io/soc-skills/web/img/og.png",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -277,6 +281,36 @@ footer .flinks a{margin:0 6px}
 .lv-legend{font-size:12px;color:#cfe0ea;margin-top:8px;line-height:1.5}
 .practice{margin-top:6px;font-size:12.5px}
 .practice a{color:var(--teal-d);font-weight:600}
+/* Key-free score on the first screen. Shorter hero shot so the score card starts on the first screen. */
+.shot{max-height:250px}
+#first-score{scroll-margin-top:66px;margin:22px auto 0;max-width:1020px;padding:0 20px}
+.first-card{background:#fff;color:var(--ink);border-radius:14px;padding:18px 18px 14px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.first-card h2{font-size:22px;text-align:left;margin:0 0 6px;color:var(--ink)}
+.fs-lead,.fs-rule,.fs-ai,.valid-note{font-size:13.5px;color:var(--soft);margin:0 0 8px}
+.fs-rule{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fs-dom{padding:10px 0;border-top:1px solid var(--line)}
+.fs-dom .fs-name{font-size:14.5px}
+.fs-crit{font-size:12.5px;color:var(--soft);margin:3px 0 6px}
+.fs-controls{display:grid;grid-template-columns:220px 1fr;gap:8px}
+.fs-controls select,.fs-controls input{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff;color:var(--ink)}
+.fs-pledge{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
+.fs-actions{margin-top:14px}
+.fs-status{min-height:1.2em;font-size:13px;margin:8px 0 0}
+#first-result{margin-top:14px}
+#first-result h3{font-size:16px;margin:12px 0 6px}
+.fs-oneline{font-family:var(--mono);background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:14px}
+.btn.hero-jump{background:var(--teal);color:#04211d}.btn.hero-jump:hover{background:#2dd4bf}
+#first-result{scroll-margin-top:66px}
+.hero-more{margin-top:14px;font-size:14px;color:#c3d2de}
+.hero-more a{color:#9fe3d9;font-weight:700}
+.valid-note a,.fs-ai a,.fs-lead a{color:var(--teal-d);font-weight:600}
+@media(max-width:760px){
+  .shot{max-height:170px}
+  .fs-controls{grid-template-columns:1fr}
+  #first-score{padding:0 12px;margin-top:16px}
+  .first-card{padding:14px 12px 12px}
+  #first-trace td,#assess-how td{overflow-wrap:break-word;word-break:normal}
+}
 @media(max-width:760px){.shot-col{width:100%}}
 </style>
 </head>
@@ -284,7 +318,7 @@ footer .flinks a{margin:0 6px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="soc-skills home">soc<span>-skills</span></a>
-  <nav aria-label="Main"><a href="#example">Demo</a><a href="#assess">Assess</a><a href="#grade">Grade</a><a href="#labs">Labs</a><a href="verify.html">Verify</a><a href="#faq">FAQ</a><a href="https://github.com/szzxli/soc-skills" class="gh">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#example">Demo</a><a href="#first-score">Assess</a><a href="#grade">Grade</a><a href="#labs">Labs</a><a href="verify.html">Verify</a><a href="#faq">FAQ</a><a href="https://github.com/szzxli/soc-skills" class="gh">GitHub</a></nav>
 </div></header>
 
 <main id="main">
@@ -293,7 +327,8 @@ footer .flinks a{margin:0 6px}
     <div class="kicker">FOR SOC JOB SEEKERS · FREE · OPEN SOURCE</div>
     <h1>Find your SOC skill gaps — from evidence.</h1>
     <p class="sub">See what you're missing for a SOC analyst role — and where to learn it. Complements Security+, BTL1 and TryHackMe.</p>
-    <div class="cta"><a class="btn primary big" href="#example" id="hero-example" data-count="see-example">▶ Try the demo — no key</a></div>
+    <div class="cta"><a class="btn hero-jump big" href="#first-score" data-count="hero-score">Score your evidence — no key ↓</a></div>
+    <p class="hero-more"><a href="#example" id="hero-example" data-count="see-example">See a stored example</a></p>
     <details class="tools-more"><summary>Other tools</summary>
       <div class="cta2" aria-label="All tools">
       <a href="#assess" data-count="hero-assess"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Self-assess</a>
@@ -314,14 +349,38 @@ footer .flinks a{margin:0 6px}
   </a>
   <p class="lv-legend" id="level-legend"><b>Levels:</b> L1 = guided · L1+ = beyond L1, short of L2 (partial evidence) · L1+* = L2 claimed without the evidence pledge · L2 = independent hands-on, with scope (lab / synthetic / reconstructed). L3 (production) is never self-awarded.</p>
   </div>
-</div></div>
+</div>
+<div id="first-score">
+  <div class="first-card">
+    <h2>Score your evidence — no API key</h2>
+    <p class="fs-lead">Pick the evidence you can show for each domain. The level is a fixed rule against the public rubric (the same L1 / L2 bars as the taxonomy). Your answers stay in this browser; this step does not send them anywhere.</p>
+    <p class="fs-rule" id="score-rule">Scoring rule: No evidence maps to L1 No (0) and L2 No (0) → —. Guided maps to L1 Yes (1) and L2 No (0) → L1. Partial maps to L1 Yes (1) and L2 Partially (0.5) → L1+. Independent maps to L1 Yes (1) and L2 Yes (1) → L2 if you sign the evidence pledge, otherwise L1+*. L3 is never awarded. The result repeats this arithmetic for every domain, with the criterion text it was scored against.</p>
+    <div id="first-form"></div>
+    <label class="fs-pledge"><input type="checkbox" id="first-pledge">
+      <span><b>Evidence pledge:</b> every guided, partial, or independent answer above is backed by something you could show — code, a filled report, or run records. “I read about it” does not count. Leave this unchecked and any L2 claim is downgraded to L1+*.</span></label>
+    <div class="fs-actions"><button type="button" class="btn primary big" id="first-score-btn">See my gaps</button></div>
+    <p id="first-status" class="fs-status" role="status"></p>
+    <div id="first-result" hidden>
+      <h3>Your levels</h3>
+      <p class="fs-oneline" id="first-oneline"></p>
+      <h3>How this score was computed</h3>
+      <div id="first-trace"></div>
+      <h3>Gap list</h3>
+      <div id="first-gaps"></div>
+      <p class="fs-lead" style="margin-top:10px"><a href="#results">Résumé summary, badge, and export</a> · <a href="#labs">Build the missing evidence</a></p>
+    </div>
+    <p class="fs-ai" id="ai-optional">Optional second step: <a href="#grade">AI grading</a> (your own API key) reads a write-up and can downgrade a claim the text does not support — this score only applies the rubric to what you report.</p>
+    <p class="valid-note" id="validation-note">Validation: the current set is author-assessed (David Lee). External blind reviews so far: 0. Practitioners can submit one with the <a href="https://github.com/szzxli/soc-skills/issues/new?template=blind-rating.yml">blind rating issue template</a>.</p>
+  </div>
+</div>
+</div>
 
 <section class="how-steps" id="how" aria-labelledby="how-h"><div class="wrap">
   <h2 id="how-h">How it works</h2>
   <div class="steps">
-    <div class="step"><div class="snum">1</div><h3>Assess</h3><p>Answer 16 questions across 8 SOC domains. Sign the evidence pledge — anything you can't evidence gets downgraded.</p><a href="#assess" data-count="hero-assess">Start assessing →</a></div>
+    <div class="step"><div class="snum">1</div><h3>Score</h3><p>On this page, say what evidence you can show across 8 domains. A fixed rule scores it against the public rubric — no API key. The pledge downgrades a claim you can't back.</p><a href="#first-score" data-count="hero-assess">Score on this page →</a></div>
     <div class="step"><div class="snum">2</div><h3>Build evidence</h3><p>Work a lab card built from a CVE (KEV-listed cases first): mechanics → repro → detection → remediation. Cards are mapped to the skill domains.</p><a href="#labs" data-count="hero-labs">Browse lab cards →</a></div>
-    <div class="step"><div class="snum">3</div><h3>Get graded</h3><p>Paste your evidence and bring your own API key. An AI model grades it against the public rubric; then track your progress over time.</p><a href="#grade" data-count="grade-own-cta">Grade evidence →</a></div>
+    <div class="step"><div class="snum">3</div><h3>Optional: AI grade</h3><p>Paste a write-up and bring your own API key if you want a model to check the text, which a self-report cannot do. Then track progress over time.</p><a href="#grade" data-count="grade-own-cta">Grade evidence →</a></div>
   </div>
   <p class="gloss"><b>NICE</b> = the NIST NICE Workforce Framework for Cybersecurity; D1–D7 are mapped to it (D8 has no direct mapping yet). <b>KEV</b> = CISA's Known Exploited Vulnerabilities catalog. <a href="https://szzxli.github.io/soc-home-lab/web/?ref=socskills" data-count="open-soc-home-lab">soc-home-lab</a> is where you practice (full labs with logs and detection scripts); soc-skills is where you assess and grade what you did.</p>
 </div></section>
@@ -330,7 +389,7 @@ footer .flinks a{margin:0 6px}
 <details class="panel" id="assess">
   <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span class="ptxt"><span class="pk">01 · ASSESS</span><h2>Self-assessment</h2></span><span class="phint">No key</span><span class="pchev" aria-hidden="true"></span></summary>
   <div class="pbody">
-  <p class="lead">Two questions per domain. Answer honestly — the honesty check at the end downgrades anything you can't evidence.</p>
+  <p class="lead">Same rubric as the score on the first screen, one question at a time. Answer honestly — the honesty check at the end downgrades anything you can't evidence. No API key.</p>
   <p style="font-size:13.5px;color:var(--soft);margin-top:6px">New to D8 AI security? <a href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai#exercise-prompt-injection" target="_blank" rel="noopener" data-count="open-ai-practice">See an example: spot prompt-injection signs in a short synthetic log</a>. Thinking about reporting a real AI bug? <a href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html?ref=soc-skills-ai" target="_blank" rel="noopener" data-count="open-bounty-scope">Read the authorized-disclosure and bounty scope guide</a>.</p>
   <div class="card" id="quiz"></div>
   <div class="honesty">
@@ -350,6 +409,11 @@ footer .flinks a{margin:0 6px}
       <h3 style="margin-bottom:4px">Multi-hat readiness matrix</h3>
       <p style="font-size:13px;color:var(--soft)">A portfolio of proven skills, not a portfolio of badges. How many hats can you wear — at a glance.</p>
       <table class="matrix" id="matrix"></table>
+    </div>
+    <div class="card" id="assess-how-card">
+      <h3 style="margin-bottom:4px">How each score was computed</h3>
+      <p style="font-size:13px;color:var(--soft)">The rule above, applied to your answers. L3 is never awarded.</p>
+      <div id="assess-how"></div>
     </div>
     <div class="card" id="assess-gaps-card">
       <h3 style="margin-bottom:4px">Gap analysis — what's missing for a SOC role</h3>
@@ -396,7 +460,7 @@ footer .flinks a{margin:0 6px}
 <details class="panel" id="grade">
   <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/></svg><span class="ptxt"><span class="pk">03 · AI GRADING</span><h2>AI grading <span class="pill-new">BETA</span></h2></span><span class="phint">Your key</span><span class="pchev" aria-hidden="true"></span></summary>
   <div class="pbody">
-  <p class="lead">Self-assessment is a claim. Grading is the check. Paste your evidence, bring your own API key — the rubric grades it, right here in your browser. Your key never leaves this device except to the API provider you choose.</p>
+  <p class="lead">Optional. The score on the first screen applies the rubric to what you report; AI grading is for when you want a model to read the write-up and downgrade a claim the text does not support. Paste your evidence, bring your own API key — it stays in this browser except for the request to the provider you choose.</p>
   <div class="card">
     <h3 style="margin-bottom:10px">1 · Your API key <span style="font-size:12px;color:var(--soft);font-weight:400">(free signup · free models — grading costs $0)</span></h3>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -521,7 +585,7 @@ footer .flinks a{margin:0 6px}
     <li><b>Show it, don't claim it:</b> a résumé one-liner, a printable one-pager, and a hash-checked profile file (it proves the file is unchanged, not that it's true). Runs in your browser — no soc&#8209;skills account needed.</li>
   </ul>
   <div class="cta" style="margin:8px 0"><a class="btn primary" href="#example" data-count="about-see-example">See an example profile</a><a class="btn ghost-l" href="#grade" data-count="grade-own-cta">Grade your own (free key)</a></div>
-  <p class="honest-l">Or start with the <a href="#assess">16-question self-assessment</a> — no key needed. Not a certification; not affiliated with or endorsed by NIST, NICE or any employer.</p>
+  <p class="honest-l">Start with the <a href="#first-score">key-free score</a> on the first screen, or the <a href="#assess">16-question self-assessment</a>. Not a certification; not affiliated with or endorsed by NIST, NICE or any employer.</p>
   <div class="stats-l">
   <div class="stat"><b>8</b><span>SKILL DOMAINS</span><small>public rubric, NICE-anchored</small></div>
   <div class="stat"><b>3</b><span>LEVELS</span><small>L1 · L2 · L3 (never self-awarded)</small></div>
@@ -551,6 +615,7 @@ footer .flinks a{margin:0 6px}
       <li><b>AI grades can vary between runs.</b> Free and small models can give different levels for the same evidence. Run-to-run variance has not been measured; the evaluator-independence results in the repo are illustrative, not measured. Re-run and compare before relying on a grade.</li>
       <li><b>Evidence is taken at face value.</b> The grader reads what you paste; it does not run your code or confirm you did the work. Verify in an interview or work sample.</li>
       <li><b>Not a certification.</b> Levels are advisory. They don't replace Security+, CySA+, BTL1 or hands-on platforms — they point you at what to learn next.</li>
+      <li><b>External blind reviews so far: 0.</b> The current validation set is author-assessed (David Lee). Practitioners can submit one with the <a href="https://github.com/szzxli/soc-skills/issues/new?template=blind-rating.yml">blind rating issue template</a>.</li>
     </ul>
   </div>
   <div class="vcta" id="help-validate">
@@ -569,7 +634,7 @@ footer .flinks a{margin:0 6px}
     <dt>Is this a certification?</dt>
     <dd>No. Grading is advisory and evidence-based. soc-skills is not affiliated with or endorsed by NIST, NICE, CompTIA, Security Blue Team, TryHackMe, Hack The Box or any employer. L3 (production) is never self-awarded.</dd>
     <dt>Do I need an account or an API key?</dt>
-    <dd>No account, ever. The example, the self-assessment, the lab cards and the Verify page need no key. Only live AI grading needs your own key — free OpenRouter models cost $0.</dd>
+    <dd>No account, ever. The score on the first screen, the example, the 16-question self-assessment, the lab cards and the Verify page need no key. Only optional live AI grading needs your own key — free OpenRouter models cost $0.</dd>
     <dt>Where does my data go?</dt>
     <dd>It stays in your browser, and history stays on this device — except when you click Grade: then your evidence (and your key) are sent to the model provider you picked. Free models may log or retain prompts, so check that provider's policy before pasting anything sensitive. Page views are counted anonymously with GoatCounter — no cookies, and nothing you type.</dd>
     <dt>What do the levels mean?</dt>
@@ -622,7 +687,7 @@ document.getElementById("buglink").addEventListener("click", function (e) {
     }
     ls = "~" + (b / 1024).toFixed(1) + " KB";
   } catch (err) {}
-  var body = "## Environment\n- App version: v31 (web)\n- User agent: " + ua
+  var body = "## Environment\n- App version: v32 (web)\n- User agent: " + ua
     + "\n- localStorage used: " + ls
     + "\n\n## What happened\n\n\n## Steps to reproduce\n\n\n## Expected\n";
   location.href = "https://github.com/szzxli/soc-skills/issues/new?title="
@@ -663,6 +728,7 @@ window.addEventListener('hashchange', openFromHash);
 openFromHash();
 </script>
 <script src="verify-lib.js"></script>
+<script src="score-rules.js"></script>
 <script src="analytics.js" defer></script>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
@@ -785,32 +851,57 @@ function badgeMarkdownFor(levels){
   return `[![SOC skills: ${msg}](https://img.shields.io/badge/${esc('SOC skills')}-${esc(msg)}-blue)](https://szzxli.github.io/soc-skills/web/)`;
 }
 // Gap → practice: lab cards on this site mapped to the domain first, then soc-home-lab projects
-// (per MAPPING.md), then external platforms (learnHtml).
+// (per MAPPING.md), then external platforms (learnHtml). KEV detection practice is the sister
+// project soc-home-lab. TryHackMe, Hack The Box and BTL1 stay upstream learning links.
 const HOMELAB_URL = 'https://szzxli.github.io/soc-home-lab/web/?ref=socskills#labs';
+const KEV_PRACTICE_URL = 'https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills#kev';
 const HOMELAB_BY_DOMAIN = {D1:['01 mini-SOC'], D2:['02 IOC analyzer'], D3:['01 mini-SOC','03 phishing lab'],
   D4:['03 phishing lab'], D5:['04 ELF triage'], D6:['01 mini-SOC'], D7:['02 IOC analyzer','04 ELF triage'],
   D8:['AI agent attacks practice pack']};
+const PROJECT_LINKS = {
+  '01 mini-SOC': 'https://github.com/szzxli/soc-home-lab/tree/main/01-mini-soc',
+  '02 IOC analyzer': 'https://github.com/szzxli/soc-home-lab/tree/main/02-python-ioc-analyzer',
+  '03 phishing lab': 'https://github.com/szzxli/soc-home-lab/tree/main/03-phishing-analysis-lab',
+  '04 ELF triage': 'https://github.com/szzxli/soc-home-lab/tree/main/04-rea-triage'
+};
 // D8 gaps go straight to the matching exercise in the soc-home-lab AI agent attacks pack.
 const AI_PRACTICE_URL = 'https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills-ai';
 const D8_PRACTICE = [['Spot prompt-injection signs in logs','#exercise-prompt-injection'],
   ['Triage AI agent / tool abuse','#exercise-tool-abuse'],
   ['Triage vulnerabilities in AI tooling','#exercise-unauth-rce'],
   ['Protect LLM app logs and telemetry','#exercise-log-telemetry']];
-function practiceHtml(id){
-  const cards = LABS.map((l,i)=>({l,i})).filter(x=>(x.l.domains||[]).indexOf(id)>=0);
-  let h = '<div class="practice" data-practice="' + escH(id) + '">Practice it: ';
-  h += cards.length
-    ? 'lab cards — ' + cards.map(x=>'<a href="#lab-card-' + x.i + '">' + escH(x.l.title) + '</a>').join(' · ')
-    : 'no lab card mapped to ' + escH(id) + ' yet';
-  const hl = HOMELAB_BY_DOMAIN[id];
-  if(id==='D8' && hl) h += ' · AI agent attacks practice: ' +
-    D8_PRACTICE.map(([t,a])=>'<a href="' + AI_PRACTICE_URL + a + '" target="_blank" rel="noopener" data-count="open-ai-practice">' + escH(t) + '</a>').join(' · ') +
-    '<br>Framework anchors: OWASP LLM01:2025 Prompt Injection (input that tries to override instructions), LLM06:2025 Excessive Agency (tools or permissions beyond the task), LLM02:2025 Sensitive Information Disclosure; MITRE ATLAS AML.T0051 LLM Prompt Injection, AML.T0053 AI Agent Tool Invocation.';
-  else if(hl) h += ' · in <a href="' + HOMELAB_URL + '" target="_blank" rel="noopener" data-count="open-soc-home-lab">soc-home-lab</a>: ' + hl.map(escH).join(', ');
-  return h + '</div>';
+function mappedLabs(id){
+  var list;
+  try { list = LABS; } catch (e) { list = []; }
+  return (list || []).map((l,i)=>({l,i})).filter(x=>(x.l.domains||[]).indexOf(id)>=0);
 }
-function renderAssessGaps(levels){
-  const box = document.getElementById('assess-gaps');
+function practiceHtml(id){
+  const cards = mappedLabs(id);
+  let h = '<div class="practice" data-practice="' + escH(id) + '">Practice it: ';
+  const parts = [];
+  if(id==='D1' || id==='D2') parts.push('<a href="' + KEV_PRACTICE_URL + '" target="_blank" rel="noopener" data-count="open-soc-home-lab">KEV detection practice</a>');
+  parts.push(cards.length
+    ? 'lab cards — ' + cards.map(x=>'<a href="#lab-card-' + x.i + '">' + escH(x.l.title) + '</a>').join(' · ')
+    : 'no lab card mapped to ' + escH(id) + ' yet');
+  const hl = HOMELAB_BY_DOMAIN[id];
+  if(id==='D8' && hl){
+    h += parts.join(' · ');
+    h += ' · AI agent attacks practice: ' +
+      D8_PRACTICE.map(([t,a])=>'<a href="' + AI_PRACTICE_URL + a + '" target="_blank" rel="noopener" data-count="open-ai-practice">' + escH(t) + '</a>').join(' · ') +
+      '<br>Framework anchors: OWASP LLM01:2025 Prompt Injection (input that tries to override instructions), LLM06:2025 Excessive Agency (tools or permissions beyond the task), LLM02:2025 Sensitive Information Disclosure; MITRE ATLAS AML.T0051 LLM Prompt Injection, AML.T0053 AI Agent Tool Invocation.';
+    return h + '</div>';
+  }
+  if(hl){
+    const linked = hl.map(name => {
+      const u = PROJECT_LINKS[name];
+      return u ? '<a href="' + escH(u) + '" target="_blank" rel="noopener">' + escH(name) + '</a>' : escH(name);
+    }).join(', ');
+    parts.push('in <a href="' + HOMELAB_URL + '" target="_blank" rel="noopener" data-count="open-soc-home-lab">soc-home-lab</a>: ' + linked);
+  }
+  return h + parts.join(' · ') + '</div>';
+}
+function renderAssessGaps(levels, box){
+  box = box || document.getElementById('assess-gaps');
   const gaps = DOMAINS.map((d,i)=>({d, lv:levels[i]})).filter(x=>x.lv && x.lv!=='L2');
   if(!gaps.length){
     box.innerHTML = '<p style="font-size:13.5px;margin-top:8px">No domain below L2. The next step, L3, needs production experience — a SOC job, not a lab. Keep evidence current and re-assess.</p>';
@@ -821,7 +912,7 @@ function renderAssessGaps(levels){
     '<div style="font-size:13.5px"><b>' + escH(g.d.id) + ' · ' + escH(g.d.name) + '</b> <span class="tag" style="font-size:11px">now ' + escH(g.lv) + '</span></div>' +
     '<div style="font-size:13.5px;margin-top:3px">Next bar — ' + escH(nextBar(g.d, g.lv)) + '</div>' +
     practiceHtml(g.d.id) + learnHtml(g.d.id) + '</div>').join('') +
-    '<p class="learn" style="margin-top:12px">Certs that cover this ground (knowledge, not evidence): ' +
+    '<p class="learn" style="margin-top:12px">Upstream learning resources: ' +
     CERT_LINKS.map(([t,u])=>'<a href="' + escH(u) + '" target="_blank" rel="noopener">' + escH(t) + '</a>').join(' · ') + '</p>';
 }
 
@@ -833,8 +924,14 @@ function buildOnePagerHtml(entry){
   const rows = doms.map((d,i)=>'<tr><td>' + escH(d.id) + ' ' + escH(d.name) + '</td><td><b>' + escH(levels[i]) + '</b></td></tr>').join('');
   const gaps = doms.map((d,i)=>({d, lv:levels[i]})).filter(x=>x.lv!=='L2');
   const strong = doms.filter((d,i)=>levels[i]==='L2').map(d=>d.id + ' ' + d.name);
-  const gapHtml = gaps.length ? gaps.map(g=>'<li><b>' + escH(g.d.id) + ' ' + escH(g.d.name) + '</b> (now ' + escH(g.lv) + ') — learning via: ' +
-      (LEARN[g.d.id]||[]).slice(0,2).map(([t,u])=>escH(t) + ' &lt;' + escH(u) + '&gt;').join('; ') + '</li>').join('') : '<li>None below L2.</li>';
+  const gapHtml = gaps.length ? gaps.map(g=>{
+      const bits = [];
+      if(g.d.id==='D1' || g.d.id==='D2') bits.push('KEV detection practice &lt;' + escH(KEV_PRACTICE_URL) + '&gt;');
+      if(g.d.id==='D8') bits.push('prompt-injection exercise &lt;' + escH(AI_PRACTICE_URL + '#exercise-prompt-injection') + '&gt;');
+      (HOMELAB_BY_DOMAIN[g.d.id]||[]).filter(n=>PROJECT_LINKS[n]).slice(0,1).forEach(n=>bits.push(escH(n) + ' &lt;' + escH(PROJECT_LINKS[n]) + '&gt;'));
+      (LEARN[g.d.id]||[]).slice(0,2).forEach(([t,u])=>bits.push(escH(t) + ' &lt;' + escH(u) + '&gt;'));
+      return '<li><b>' + escH(g.d.id) + ' ' + escH(g.d.name) + '</b> (now ' + escH(g.lv) + ') — practice and upstream learning: ' + bits.join('; ') + '</li>';
+    }).join('') : '<li>None below L2.</li>';
   return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>SOC skills one-pager</title><style>' +
     'body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1c2733;max-width:760px;margin:24px auto;padding:0 24px;line-height:1.5;font-size:14px}' +
@@ -909,21 +1006,20 @@ DOMAINS.forEach(d=>{
   dg.appendChild(c);
 });
 
-function levelOf(s, pledged){
-  if(s.l1===null||s.l2===null) return null;
-  if(s.l1===0) return '—';
-  let lv;
-  if(s.l2===1) lv='L2';
-  else if(s.l2===0.5||s.l1===0.5) lv='L1+';  // partial evidence below L2 — progress, not yet a level
-  else lv='L1';
-  if(lv==='L2' && !pledged) lv='L1+*';  // honesty downgrade
-  return lv;
+function levelOf(s, pledged){ return SocScore.levelOf(s, pledged); }
+function howFor(d, s, pledged, note){
+  const ex = SocScore.explainScore(s, pledged);
+  let how = ex.how + ' Criteria: ' + d.r[0] + ' ' + d.r[1] + '.';
+  if(note && String(note).trim()) how += ' Self-reported evidence: ' + String(note).trim() + ' (not checked by this page).';
+  return { id: d.id, name: d.name, level: ex.level, how: how };
 }
-document.getElementById('gen-btn').addEventListener('click', ()=>{
-  const pledged = document.getElementById('evidence-check').checked;
-  const levels = state.map(s=>levelOf(s, pledged));
-  if(levels.some(l=>l===null)){ alert('Please answer all 16 questions first.'); return; }
-  const answers = state.map(s=>[s.l1,s.l2]).flat();
+function howBlock(rows){
+  return '<table class="matrix ex-table"><tr><th>Domain</th><th>Level</th><th>How this score was computed</th></tr>' +
+    rows.map(r=>'<tr><td style="text-align:left"><b>' + escH(r.id) + '</b> ' + escH(r.name) + '</td><td class="lv">' + escH(r.level) + '</td><td style="text-align:left">' + escH(r.how) + '</td></tr>').join('') +
+    '</table>';
+}
+function showProfile(levels, pledged, answers, opts){
+  opts = opts || {};
   const top = DOMAINS.map((d,i)=>({d,lv:levels[i]}))
     .filter(x=>x.lv==='L2').map(x=>x.d.id).join(', ') || 'foundations';
 
@@ -952,13 +1048,23 @@ Strongest: ${top}
 Method: soc-skills rubric ${RUBRIC_VERSION} (8 domains × L1/L2/L3) — github.com/szzxli/soc-skills
 Note: self-assessed gap analysis — complements certifications, doesn't replace them. Not independently verified. L3 never self-awarded; verify in interview.`;
   document.getElementById('results').style.display = 'block';
-  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+  if(opts.scroll !== false) document.getElementById('results').scrollIntoView({behavior:'smooth'});
 
-  // Save to history (device-only)
+  // Save to history (device-only). Notes, when present, stay in this browser.
   const hist = loadHist();
-  hist.push({ts: Date.now(), levels, pledged, a: answers});
+  const entry = {ts: Date.now(), levels, pledged, a: answers};
+  if(opts.notes) entry.notes = opts.notes;
+  hist.push(entry);
   saveHist(hist);
   renderHistory();
+}
+document.getElementById('gen-btn').addEventListener('click', ()=>{
+  const pledged = document.getElementById('evidence-check').checked;
+  const levels = state.map(s=>levelOf(s, pledged));
+  if(levels.some(l=>l===null)){ alert('Please answer all 16 questions first.'); return; }
+  const answers = state.map(s=>[s.l1,s.l2]).flat();
+  document.getElementById('assess-how').innerHTML = howBlock(DOMAINS.map((d,i)=>howFor(d, state[i], pledged, '')));
+  showProfile(levels, pledged, answers);
   if(!pledged) alert('Evidence pledge unchecked: all L2 answers were downgraded to L1+*. Check the pledge if every "Yes" has real evidence.');
 });
 document.getElementById('copy-btn').addEventListener('click', ()=>{
@@ -1441,7 +1547,7 @@ function renderPrescription(text){
       '<div style="font-size:13px"><b>' + escRx(it.d) + (it.name ? ' · ' + escRx(it.name) : '') + '</b> ' +
       '<span class="tag" style="font-size:11px">now ' + escRx(it.level) + '</span></div>' +
       '<div style="font-size:13.5px;margin-top:4px">' + escRx(it.upgrade) + '</div>' +
-      learnHtml(it.d) +
+      practiceHtml(it.d) + learnHtml(it.d) +
       '</div>').join('') +
     '</div>';
   box.style.display = '';
@@ -1566,7 +1672,7 @@ function renderExample(pid){
   document.getElementById('ex-gaps').innerHTML = r.gaps.length ?
     '<div style="border:1.5px solid var(--teal);border-radius:10px;padding:14px 16px;background:#f0fdfa;margin-top:14px">' +
     '<div style="font-weight:700;font-size:14.5px;margin-bottom:6px">Gap analysis — next moves</div>' +
-    r.gaps.map(g=>'<div style="font-size:13.5px;margin:6px 0"><b>' + escRx(g.d) + (g.name ? ' · ' + escRx(g.name) : '') + '</b> <span class="tag" style="font-size:11px">now ' + escRx(g.level) + '</span><br>' + escRx(g.upgrade) + learnHtml(g.d) + '</div>').join('') +
+    r.gaps.map(g=>'<div style="font-size:13.5px;margin:6px 0"><b>' + escRx(g.d) + (g.name ? ' · ' + escRx(g.name) : '') + '</b> <span class="tag" style="font-size:11px">now ' + escRx(g.level) + '</span><br>' + escRx(g.upgrade) + practiceHtml(g.d) + learnHtml(g.d) + '</div>').join('') +
     '</div>' : '';
   document.getElementById('ex-behav').innerHTML = '<tr><th>Dimension</th><th>Score</th><th>Evidence</th></tr>' +
     r.behav.map(b=>'<tr><td><b>' + escRx(b.b) + '</b> ' + escRx(B_NAMES[b.b]||'') + '</td><td class="lv">' + escRx(b.score) + '</td><td>' + escRx(b.evidence) + '</td></tr>').join('');
@@ -1657,6 +1763,60 @@ LABS.forEach(lab=>{
   c.addEventListener('click', ()=>c.classList.toggle('open'));
   labGrid.appendChild(c);
 });
+renderExample(exCurrent.id);
+
+// Key-free first screen. Builds one row per domain from DOMAINS (same criteria text).
+// Choice → L1/L2 points via SocScore. Nothing here calls fetch.
+(function(){
+  const form = document.getElementById('first-form');
+  if(!form) return;
+  DOMAINS.forEach((d,i)=>{
+    const row = document.createElement('div');
+    row.className = 'fs-dom';
+    row.innerHTML =
+      '<div class="fs-name"><span class="did">' + d.id + '</span> <b>' + escH(d.name) + '</b></div>' +
+      '<p class="fs-crit">' + escH(d.r[0]) + '<br>' + escH(d.r[1]) + '</p>' +
+      '<div class="fs-controls">' +
+        '<select aria-label="Evidence level for ' + escH(d.id) + '">' +
+          '<option value="">Choose…</option>' +
+          '<option value="none">No evidence</option>' +
+          '<option value="l1">L1 guided</option>' +
+          '<option value="partial">Partial (short of L2)</option>' +
+          '<option value="l2">L2 independent hands-on</option>' +
+        '</select>' +
+        '<input type="text" maxlength="240" autocomplete="off" aria-label="Evidence note for ' + escH(d.id) + '" placeholder="Evidence you can point to (optional — stays in this browser)">' +
+      '</div>';
+    form.appendChild(row);
+  });
+  document.getElementById('first-score-btn').addEventListener('click', ()=>{
+    const status = document.getElementById('first-status');
+    const pledged = document.getElementById('first-pledge').checked;
+    const rows = [...form.querySelectorAll('.fs-dom')];
+    const picked = rows.map(row => {
+      const choice = row.querySelector('select').value;
+      const note = row.querySelector('input').value;
+      return { choice, note, s: SocScore.choiceToAnswers(choice) };
+    });
+    if(picked.some(p => !p.s)){
+      status.textContent = 'Choose a level for every domain.';
+      status.style.color = 'var(--red)';
+      return;
+    }
+    const levels = picked.map(p => SocScore.levelOf(p.s, pledged));
+    const answers = picked.map(p => [p.s.l1, p.s.l2]).flat();
+    const traces = DOMAINS.map((d,i) => howFor(d, picked[i].s, pledged, picked[i].note));
+    const result = document.getElementById('first-result');
+    document.getElementById('first-oneline').textContent = oneLinerFor(levels, pledged);
+    document.getElementById('first-trace').innerHTML = howBlock(traces);
+    renderAssessGaps(levels, document.getElementById('first-gaps'));
+    document.getElementById('assess-how').innerHTML = howBlock(traces);
+    result.hidden = false;
+    status.textContent = pledged ? 'Scored in this browser. Nothing was sent.' : 'Scored in this browser. Evidence pledge unchecked, so any L2 claim is L1+*. Nothing was sent.';
+    status.style.color = 'var(--soft)';
+    showProfile(levels, pledged, answers, { scroll: false, notes: picked.map(p => p.note) });
+    result.scrollIntoView({behavior:'smooth'});
+  });
+})();
 
 </script>
 <!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->

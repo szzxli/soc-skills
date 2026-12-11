@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1815,
-  "feedVersion": "2026.12.08",
-  "maxDateAddedSeen": "2026-12-07",
-  "note": "2026-12-09 lean run: catalog 2026.12.08 count 1815, released 2026-12-08T17:37:16.9325Z. Last hidden stamp was 2026.12.04 / 1814. Newest since previous stamp: 12/07 Microsoft Exchange Server CVE-2026-145693 (cross-site scripting, due 2026-12-10). No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
+  "feedCount": 1825,
+  "feedVersion": "2026.12.10",
+  "maxDateAddedSeen": "2026-12-10",
+  "note": "2026-12-11 lean run: catalog 2026.12.10 count 1825, released 2026-12-10T20:48:33.5411Z. Last hidden stamp was 2026.12.08 / 1815. Newest since previous stamp: 12/10 JetBrains TeamCity CVE-2026-136858; Fortinet FortiAnalyzer and FortiManager CVE-2026-147577; Palo Alto PAN-OS CVE-2026-0342; Microsoft Windows CVE-2026-105519; 12/09 Linux Kernel CVE-2026-52910; Meta WhatsApp CVE-2026-23871; Microsoft .NET Framework CVE-2026-142748; F5 BIG-IP APM CVE-2026-145717; F5 AI Guardrails and Red Team CVE-2026-144435; Cisco Secure Email Gateway CVE-2026-131530. No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
 }

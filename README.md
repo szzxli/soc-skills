@@ -39,6 +39,7 @@ network and is not part of the install.
 | Script | Detects | Run |
 |---|---|---|
 | `labs/agent-tool-unauth-rce-detect.py` | Unauthenticated calls to AI-agent tool-execution endpoints (Letta, LangChain-Chatchat, DB-GPT, piflow, Cognition) | `python3 labs/agent-tool-unauth-rce-detect.py <access.log>` |
+| `labs/autonomous-redteam-tooling-detect.py` | Autonomous red-team agent operator stack: offensive tooling, tmux/pty session driving, C2 beacon shape, AD collection bursts, credential access | `python3 labs/autonomous-redteam-tooling-detect.py --self-test` |
 | `labs/cve-2026-102764-detect.py` | BeyondTrust auth-bypass artifacts: webshell, SUID-root, vault access, boot persistence, tunnel, priv-esc, log gaps | `python3 labs/cve-2026-102764-detect.py <appliance.log>` |
 | `labs/cve-2026-104935-detect.py` | Ivanti Connect Secure `welcome.cgi` auth bypass via anomalous `X-DSCGI-PATH` header, `/home/runtime/tmp` execution races, bursts | `python3 labs/cve-2026-104935-detect.py <access.log>` |
 | `labs/cve-2026-110447-detect.py` | Nextcloud `richdocumentscode` `proxy.php` injection probes, dropped `shx*.php` shells, shell commands | `python3 labs/cve-2026-110447-detect.py <access.log>` |

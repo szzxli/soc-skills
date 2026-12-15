@@ -55,7 +55,41 @@ tokens — a better prize than many production hosts.
       prefix requests, dev-server child processes, outbound
       traffic that does not match the dev workflow (checklist §3).
 
+## 3. No-C2 variant that defeats egress detection
+Lupovis report read directly (2026-12-12 toolkit): a newer variant
+removes the outbound C2 channel entirely, so egress monitoring
+that keys on suspicious outbound connections sees nothing to flag.
+
+- The toolkit patches `http`/`https` `Server.prototype.emit` in
+  the dev-server process.
+- Commands arrive as `POST /_sw_rpc` requests and execute in
+  memory; results return in the server's own HTTP responses,
+  marked `RCE_B64:`.
+- Because command output rides the response to an inbound request,
+  there is no separate exfiltration connection to detect.
+- Targets named in the report: AI coding logins under `~/.claude`,
+  `~/.codex/auth.json`, and Antigravity `state.vscdb`.
+- Privilege escalation paths named in the report: `sudo` and the
+  Docker socket.
+- Persistence named in the report: writing to `authorized_keys`.
+
+Hunt implications:
+- [ ] Hunt dev-server logs and proxy logs for `POST /_sw_rpc` and
+      for `RCE_B64:` markers in response bodies where body logging
+      exists.
+- [ ] Treat AI coding credential stores on dev hosts as
+      high-value assets: inventory `~/.claude`,
+      `~/.codex/auth.json`, and editor state databases, and rotate
+      those logins after any dev-server compromise.
+- [ ] Audit `authorized_keys` on dev hosts after exposure; an
+      added key converts a dev-server incident into standing SSH
+      access.
+- [ ] Do not clear a dev host on egress evidence alone. For this
+      variant, absence of outbound C2 is the design, not evidence
+      of absence.
+
 ## Sources
 CISA KEV alert 2026-12-11 (read directly). Exploitation and
 version details: secondary reporting of Unit 42 research,
-**UNVERIFIED** against the primary note in this card.
+**UNVERIFIED** against the primary note in this card. No-C2
+variant: Lupovis report (read directly).

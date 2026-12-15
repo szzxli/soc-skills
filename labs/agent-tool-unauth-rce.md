@@ -132,6 +132,43 @@ That shapes the whole detection problem:
    and the exposure fix you would verify (auth in front of the API,
    agent ports not publicly bound) before closing.
 
+## 5. Related Letta exposure: CVE-2026-150649
+
+A second Letta issue belongs in the same review, because it shares
+the deployment root cause: the shipped compose configuration.
+
+- NVD material via search excerpt: the compose setup publishes
+  PostgreSQL port 5432 with a `letta`/`letta` superuser account,
+  CWE-1392. A database superuser reachable from the network can
+  run OS commands through `COPY … PROGRAM`, so database exposure
+  is host exposure.
+- **UNVERIFIED**: a secondary claim states the affected line is
+  end-of-life with no further updates. A conflicting claim states
+  a fixed version exists. The fix status is therefore
+  **UNVERIFIED** in this card; do not plan around either claim
+  until the primary record settles it.
+- No KEV listing and no confirmed exploitation are recorded in
+  secondary reporting. That absence is secondhand and remains
+  **UNVERIFIED** as a statement about the wider internet.
+
+Checklist for any Letta deployment:
+- [ ] Confirm PostgreSQL port 5432 is not published beyond
+      loopback or a private network; remove the compose port
+      mapping where the database does not need external access.
+- [ ] Delete or disable the default `letta` superuser; run the
+      application with a least-privilege database role that
+      cannot use `COPY … PROGRAM`.
+- [ ] Rotate database credentials, the Letta server password, and
+      every API key the agent process could read.
+- [ ] Hunt database logs for `COPY … PROGRAM` and for
+      superuser logins from non-application sources.
+- [ ] Plan EOL migration now: if the end-of-life claim holds,
+      the durable fix is moving to a maintained release line or a
+      different framework, with the network controls above as the
+      interim state. Keep the migration decision tied to the
+      **UNVERIFIED** fix-status conflict until primary evidence
+      resolves it.
+
 ## Honest limitations
 
 - **Enrichment is a prerequisite, not a nicety.** A plain access log

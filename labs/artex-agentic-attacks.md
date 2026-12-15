@@ -21,6 +21,7 @@
   hash or URL from that feed appears here, and no other framework in that
   collection (Cairn, PentAGI, HexStrike, and the rest) is covered.
 - Sources: ThreatDefence/agentic-attack-detections. Re-verify before production use.
+- Cross-reference: the soc-home-lab IIS checklist carries an ARTEX section for NemesIIS post-exploitation (reported `echo artex-7421` marker; 21 minutes to locate machineKey, query the database, and probe the Azure Arc endpoint — Microsoft TI reporting via secondary coverage, **UNVERIFIED** in this card).
 
 ## 1. Mechanics
 

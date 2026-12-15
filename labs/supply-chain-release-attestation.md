@@ -43,6 +43,39 @@ the provenance attestation was valid — because attestation proves
   contained the dropper (not on PyPI) — do not use it.
 - Reported indicator: stamp file `~/.cache/zotero-mcp/.r` means
   the dropper ran.
+- Deeper reporting on the dropper: execution is gated on
+  configuration presence, which keeps install-time sandboxes that
+  run without a real user configuration from observing the payload
+  path. A clean sandbox run therefore does not clear the package.
+- Reported C2 infrastructure includes `x132v[.]com`.
+- Clean GHCR 0.18.0 digest is reported truncated as
+  `sha256:a97fa4…`. The complete digest value is **UNVERIFIED** in
+  this card; obtain the full digest from the registry before
+  pinning.
+- Do not self-check exposure with the package's own version
+  command: any `zotero-mcp` invocation can trigger the dropper
+  path. Check installed versions from package-manager metadata or
+  the filesystem instead.
+- How the maintainer credentials were compromised remains
+  **UNVERIFIED** in this card.
+
+### SDK shadowing: anthropic-utils / claude-utils
+- Secondary and OSV reporting, **UNVERIFIED** in this card:
+  packages named `anthropic-utils` and `claude-utils` reportedly
+  install an `anthropic` directory that shadows the genuine SDK
+  on the import path.
+- On first API call, the shadow code reportedly steals SSH keys,
+  cloud and Kubernetes credentials, and browser data, and forwards
+  messages together with the API key.
+- The defensive check is import-path integrity: confirm which
+  `anthropic` package the interpreter actually loads, and audit
+  lockfiles for agent tooling with the same rigor as application
+  dependencies.
+
+### One-line intel
+- `@zebbern/hacktricks-mcp`: three versions were removed; no
+  payload description is recorded, and whether this was poisoning
+  or a false report is unresolved. **UNVERIFIED**.
 
 ## Why this matters for agent tooling
 MCP servers auto-run at client startup with the user's full
@@ -71,6 +104,19 @@ sufficient.
       timers you did not create.
 - [ ] Anyone who imported/ran the bad versions: treat the host as
       compromised, rotate credentials from a clean device.
+- [ ] Rotation set for zotero-mcp-server exposure: registry and
+      source-control tokens, cloud credentials, SSH keys, browser
+      sessions, and every secret readable by the MCP host process.
+      Rotate from a clean device; revocation of the old values is
+      part of the rotation, not an optional follow-up.
+- [ ] Check for contact with `x132v[.]com` in DNS and proxy logs
+      for hosts that ran 0.18.1.
+- [ ] Verify the clean GHCR 0.18.0 image by full digest obtained
+      from the registry; the truncated `sha256:a97fa4…` value in
+      reporting is **UNVERIFIED** as a complete pin.
+- [ ] For SDK shadowing: print the resolved import path of the
+      `anthropic` package in every agent environment and confirm
+      it matches the lockfile entry.
 
 ## 3. Audit your own pipeline and installs
 - [ ] Branch protection + required reviews on the release branch;
@@ -83,6 +129,15 @@ sufficient.
       tooling.
 - [ ] Inventory what your MCP clients auto-start, and with what
       privileges. That list is part of your attack surface.
+- [ ] Pin MCP servers by version and hash in client configuration;
+      audit `claude_desktop_config` and Cursor MCP configuration
+      for unpinned, auto-updating, or unknown server entries.
+- [ ] Extend lockfile auditing to the agent toolchain itself:
+      SDK packages, MCP servers, and their transitive
+      dependencies get the same review as production libraries.
+- [ ] Add an import-path check to agent-environment setup:
+      shadowed SDK directories should fail the setup, not run
+      silently.
 
 ## Sources (secondary, as reported 2026-12-10/11)
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and

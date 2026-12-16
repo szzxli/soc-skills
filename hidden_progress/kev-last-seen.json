@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1825,
-  "feedVersion": "2026.12.10",
-  "maxDateAddedSeen": "2026-12-10",
-  "note": "2026-12-11 lean run: catalog 2026.12.10 count 1825, released 2026-12-10T20:48:33.5411Z. Last hidden stamp was 2026.12.08 / 1815. Newest since previous stamp: 12/10 JetBrains TeamCity CVE-2026-136858; Fortinet FortiAnalyzer and FortiManager CVE-2026-147577; Palo Alto PAN-OS CVE-2026-0342; Microsoft Windows CVE-2026-105519; 12/09 Linux Kernel CVE-2026-52910; Meta WhatsApp CVE-2026-23871; Microsoft .NET Framework CVE-2026-142748; F5 BIG-IP APM CVE-2026-145717; F5 AI Guardrails and Red Team CVE-2026-144435; Cisco Secure Email Gateway CVE-2026-131530. No matching visible card/status change on soc-skills web; stamp N/A on the live page. Hidden file only."
+  "feedCount": 1850,
+  "feedVersion": "2026.12.16",
+  "maxDateAddedSeen": "2026-12-16",
+  "note": "2026-12-16 catch-up run: catalog 2026.12.16 count 1850, released 2026-12-16T20:17:57.528Z. Last hidden stamp was 2026.12.10 / 1825. 25 entries added since: 12/16 Apple CVE-2022-32793, CVE-2022-26771; Google Chromium CVE-2024-3157; SAP NetWeaver CVE-2026-120017; Vercel Next.js CVE-2025-29927; Claris FileMaker Server CVE-2026-86934; Veeam Service Provider Console CVE-2026-58072, CVE-2026-58073; F5 BIG-IP CVE-2026-41225; Adobe Experience Manager CVE-2025-54249; Liferay CVE-2025-4576, CVE-2025-4388, CVE-2024-25608; Grafana CVE-2025-4123; ADOdb CVE-2025-46337; Apache HTTP Server CVE-2024-38474; Argo CD CVE-2024-37152; Apache Tomcat CVE-2023-45648; Zyxel CVE-2022-0342; Fortinet FortiWeb CVE-2026-142383; Cisco Secure Firewall CVE-2026-131524; Microsoft Windows HTTP.sys CVE-2026-145705. 12/15 ONLYOFFICE Workspace CVE-2026-142119; Broadcom VMware vCenter CVE-2026-123903. 12/11 Vite CVE-2026-140097. No visible KEV stamp on soc-skills web; hidden file only, sw unchanged."
 }

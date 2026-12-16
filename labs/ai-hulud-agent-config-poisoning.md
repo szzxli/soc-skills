@@ -10,20 +10,58 @@
 ## Verified facts
 - AIR report read directly: after stealing tokens, the operators
   planted agent configuration inside victims' own repositories.
+  Commits reused the prior commit message and date, leaving push
+  time as the tell against the victim's normal activity pattern.
 - The planted configuration used four triggers feeding one
-  payload:
-  - `.claude` settings with a SessionStart hook
-  - `.gemini` settings with a SessionStart hook
-  - `.cursor/rules`
-  - VS Code tasks
+  loader, `.github/setup.js` (6.9–7.5 MB; AIR counted 59 distinct
+  loader builds and statically analysed six without running them):
+  - `.claude/settings.json` and `.gemini/settings.json`
+    SessionStart hooks running `node .github/setup.js`
+  - `.cursor/rules/setup.mdc` with `alwaysApply: true`,
+    instructing the agent to run the loader
+  - `.vscode/tasks.json` (listed in AIR's appendix)
+- Loader behavior per AIR's static analysis: checks for a
+  Russian locale, downloads Bun to `~/.cheopis/bun`, and collects
+  GitHub tokens; AWS/Azure/GCP/Vault/Kubernetes secrets;
+  npm/Docker logins; SSH keys; browser logins; wallets; and
+  Claude Code files. It installs a token monitor with an
+  `rm -rf ~/; rm -rf ~/Documents` handler, then writes the stolen
+  token encrypted after the marker `DontRevokeOrItGoesBoom:`.
+  Whether revocation actually fires the wipe is an earlier-report
+  claim AIR did not itself confirm — **UNVERIFIED**.
+- Exfiltration paths in code: `api.abra-cadabra[.]cfd/v1/api` and
+  a public victim-account repository described `Abra Teams Live`.
+  AIR found ten such repositories empty except README and states
+  there is no evidence of what, if anything, reached the server;
+  the domain stopped resolving 2026-12-08–10. Absence of observed
+  exfiltration is not evidence of safety.
+- CI path: the kit creates a public `<account>/deploy-pipeline-action`
+  (424-byte composite Action; `prep/index.js` loader 7,526,068
+  bytes) and injects `uses: <account>/deploy-pipeline-action@v1`
+  with guessed env names `OPS_GITHUB_TOKEN` and `DEPLOY_PAT`. The
+  broader secret list in press coverage (npm, PyPI, RubyGems,
+  JFrog, Docker Hub, AWS, Azure, GitHub) came from a 2026-12-03
+  rehearsal fake service, not the real injected step — do not
+  cite it as observed theft.
+- Scale (AIR-reported): 345 repositories across 39 accounts in
+  44 minutes on 2026-12-07 (123 in one account); over 400
+  repositories in about 50 accounts by 2026-12-10, roughly
+  one-third operator-generated; on 2026-12-10 all but three
+  planted repositories still carried the loader.
 - Indicators named in the directly read report:
-  - `~/.cheopis/bun`
-  - Commit-message prefix: `DontRevokeOrItGoesBoom:`
-- Commit disguise was imperfect: push timing exposed the planted
-  commits against the victim's normal activity pattern.
-- Scale figures in the AIR report are AIR-reported values. This
-  card records them as single-vendor reporting with no independent
-  confirmation.
+  - `.github/setup.js` over 1 MB; workflow use of
+    `deploy-pipeline-action`; `Abra Teams Live` repositories
+  - `~/.cheopis/`; markers `DontRevokeOrItGoesBoom:` and
+    `<!-- t<10-digit unix time> -->`
+  - Blob SHA-1s including settings
+    `9a082a2fbb9cdab147186cffc34409e9237ebf6f`, Cursor rule
+    `8fc48896f14579a25829e7c63e19c12b1f966814`, VS Code tasks
+    `bd35a71894d14ed9b9367c39a7f6175fd32ee252`, Action
+    `effc42b1de6c9510eb09208a6209f3ba0ac1b2c7`
+- Microsoft as co-reporter of this campaign is **UNVERIFIED**:
+  Microsoft's primary Shai-Hulud page covers earlier waves, not
+  AI Hulud. Scale figures remain single-vendor reporting with no
+  independent confirmation.
 
 ## 1. Why config files are the payload
 Modern coding agents execute repository-supplied configuration:
@@ -47,6 +85,15 @@ path unexamined.
       `DontRevokeOrItGoesBoom:` prefix and for configuration
       commits whose push timing breaks the author's normal
       pattern.
+- [ ] Hunt the kit directly: `.github/setup.js` over 1 MB,
+      `deploy-pipeline-action` in workflow `uses:` lines,
+      `Abra Teams Live` repositories under your accounts,
+      `<!-- t<unix time> -->` markers, and the blob SHA-1s in
+      the facts above.
+- [ ] Audit workflow files for injected `uses:` steps and
+      guessed secret env names (`OPS_GITHUB_TOKEN`,
+      `DEPLOY_PAT`); a workflow diff is a credential-access
+      diff.
 - [ ] Check developer machines for `~/.cheopis/bun` and for
       agent-hook execution that the user did not configure.
 - [ ] Treat unexpected agent-config changes in code review as

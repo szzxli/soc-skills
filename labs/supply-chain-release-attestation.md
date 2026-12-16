@@ -72,10 +72,44 @@ the provenance attestation was valid — because attestation proves
   lockfiles for agent tooling with the same rigor as application
   dependencies.
 
-### One-line intel
-- `@zebbern/hacktricks-mcp`: three versions were removed; no
-  payload description is recorded, and whether this was poisoning
-  or a false report is unresolved. **UNVERIFIED**.
+### @zebbern/hacktricks-mcp (npm MCP package, removed) — resolved
+- OSV/GHSA record read directly (MAL-2026-21794 /
+  GHSA-pwmf-wpm2-3jgm, published 2026-12-12, modified
+  2026-12-14): affected versions 0.3.0, 0.3.2, 0.3.4, 0.3.6,
+  0.3.8, 0.3.9; no patched version; CWE-506 embedded malicious
+  code. This resolves the earlier one-line intel: it was
+  poisoning, not a false report.
+- Advisory guidance: any computer with it installed or running
+  should be considered fully compromised; rotate secrets from a
+  different computer; removal may not remove all resulting
+  malware. Payload behavior beyond embedded malicious code is
+  not described in the advisory; download counts in secondary
+  coverage are **UNVERIFIED**.
+
+### Bex: CI secrets exfiltrated through public Actions logs
+- StepSecurity and Socket first-hand analyses (no maintainer
+  advisory located; vendor position **UNVERIFIED**): malicious
+  commits in `bex-co/bex` printed CI secrets into public GitHub
+  Actions logs. Generation 1 hooks POSTed environment/kubeconfig
+  to an external address and reverted within minutes.
+- Generation 2 (commit `64453c172c`) gated on
+  `GITHUB_ACTIONS=true` plus secret presence, collected filtered
+  env vars, kubeconfig and `kubectl get secrets` output, then
+  printed gzip+Base64 chunks prefixed `EXFILB64::` to stdout.
+  Public-repo logs are world-readable, and GitHub's literal
+  secret masking misses encoded blobs.
+- Four lines in `scripts/lib/public_log.py` were patched so
+  `EXFILB64::` lines pass the repo's own log redactor unmasked
+  while other masking remains — the redactor diff is part of
+  the attack.
+- StepSecurity counts four leaking runs (~264,000 characters);
+  generation-2 code and logs remained public at writing. A
+  generation-3 bot-workflow attempt probably failed (zero
+  recorded runs; confirming needs the org audit log).
+- Lesson: in a public repository, CI logs are a publication
+  channel. Encoded output defeats literal masking, and
+  log-redaction code is security code — review its diffs like
+  credential-handling code.
 
 ## Why this matters for agent tooling
 MCP servers auto-run at client startup with the user's full
@@ -138,9 +172,18 @@ sufficient.
 - [ ] Add an import-path check to agent-environment setup:
       shadowed SDK directories should fail the setup, not run
       silently.
+- [ ] Treat public CI logs as publication: hunt encoded-output
+      markers (the Bex `EXFILB64::` shape) in workflow logs,
+      review log-redactor diffs as security changes, and scope
+      workflow secrets to the jobs that need them.
+- [ ] For @zebbern/hacktricks-mcp exposure: remove the package,
+      treat the host as fully compromised, and rotate secrets
+      from a different computer (advisory guidance).
 
-## Sources (secondary, as reported 2026-12-10/11)
+## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
-the project issue tracker (zotero-mcp-server). All details above
-are **UNVERIFIED** against primary records in this card; check the
-GHSA record and project advisories before citing.
+the project issue tracker (zotero-mcp-server) — secondary, as
+reported 2026-12-10/11, **UNVERIFIED** against primary records
+in this card. OSV MAL-2026-21794 / GHSA-pwmf-wpm2-3jgm
+(@zebbern/hacktricks-mcp) read directly. StepSecurity and Socket
+first-hand analyses (Bex); no maintainer advisory located.

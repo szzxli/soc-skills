@@ -179,6 +179,48 @@ sufficient.
 - [ ] For @zebbern/hacktricks-mcp exposure: remove the package,
       treat the host as fully compromised, and rotate secrets
       from a different computer (advisory guidance).
+- [ ] For @neope/keyframe-sync exposure (GHSA-x9hc-pc7w-4h7v,
+      2026-12-16, read directly): all versions affected, no
+      patched version. Remove it from projects and lockfiles,
+      treat any host that installed or ran it as fully
+      compromised, and rotate secrets from a different
+      computer. Package removal alone does not guarantee the
+      host is clean.
+
+## Update 2026-12-16 — the update channel itself is the package
+DEUTZ SerDia (Microsoft Threat Intelligence, 2026-12-14, read
+directly): attackers breached the hosting service behind a
+vendor updater and pushed credential-stealing scripts through
+the legitimate update path to over a thousand devices across
+hundreds of enterprises. The collection script was revised
+seven times in under two hours through the planted updater
+backdoor. Microsoft assesses agentic-framework involvement
+with lower confidence on framework attribution; the artifacts
+are the huntable part. This card's lesson extends: attestation
+and signatures answer "did this come through the channel,"
+not "should the channel be trusted today."
+
+- [ ] Inventory vendor updaters on specialized workstations
+      (diagnostic, industrial, medical, OT-adjacent): what
+      domains they poll, what they may write, and whether
+      they can write to autorun locations. An updater that
+      writes scripts to the all-users Startup folder is a
+      persistence primitive wearing a maintenance badge.
+- [ ] Alert on updater child processes and writes to
+      autorun locations (Startup folders, Group Policy
+      script paths, Run keys) from any updater binary.
+- [ ] Treat rapid version churn from one update channel as
+      a signal: seven collection-script revisions in under
+      two hours is iteration at machine pace. Hunt the
+      revision pattern, not only the final payload hash.
+- [ ] Shared/specialized workstations: no browser-stored
+      passwords; phishing-resistant MFA. The DEUTZ scripts
+      harvested browser, VPN, SSH, cloud, and developer
+      credentials from exactly these machines.
+- [ ] Incident close requires credential rotation from a
+      clean device. Removing the payload does not
+      invalidate stolen sessions or keys.
+- Companion hunt: [home-lab DEUTZ SerDia pack](https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-deutz-serdia-supply-chain.md).
 
 ## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
@@ -187,3 +229,6 @@ reported 2026-12-10/11, **UNVERIFIED** against primary records
 in this card. OSV MAL-2026-21794 / GHSA-pwmf-wpm2-3jgm
 (@zebbern/hacktricks-mcp) read directly. StepSecurity and Socket
 first-hand analyses (Bex); no maintainer advisory located.
+GitHub Advisory Database GHSA-x9hc-pc7w-4h7v
+(@neope/keyframe-sync) read directly. Microsoft Threat
+Intelligence DEUTZ SerDia analysis (2026-12-14) read directly.

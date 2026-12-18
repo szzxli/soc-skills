@@ -222,6 +222,69 @@ not "should the channel be trusted today."
       invalidate stolen sessions or keys.
 - Companion hunt: [home-lab DEUTZ SerDia pack](https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-deutz-serdia-supply-chain.md).
 
+## Update 2026-12-17 — the build backend is the payload (PyGhost)
+
+PyPI campaign disclosed 2026-12-17 (OX Security, via
+secondary coverage; OSV records MAL-2026-21943 /
+MAL-2026-22004 / MAL-2026-22005 read through secondary
+mirrors — the OX firsthand post itself was not read
+directly, so campaign framing is **UNVERIFIED** beyond
+the MAL records): 13 malicious releases across the
+pyhrev99 / pyhrev100 / pyhrev101 / pyhrev102 /
+pyhrev200 / pyhrev201 projects (uploaded 2026-12-16/17,
+removed from PyPI 2026-12-17 per secondary reporting).
+Every release declares a PEP 517 build backend in
+`pyproject.toml` — `build-backend = "hook"` with
+`backend-path = "."` — so a plain `pip install` from
+the sdist imports `hook.py` and executes it at install
+time, before any application import. The payload
+beacons to a hardcoded Telegram bot endpoint
+(`api.telegram.org`, chat 8359688241), harvests host
+and database material, and backdoors Telegram-bot
+deployments: it appends attacker admin IDs to `.env`
+files, rewrites bot entry points (`main.py` / `bot.py`
+/ `app.py`) so attacker IDs pass admin checks, flips
+`users`-table privilege fields, and kills PID 1 to
+force a container restart that loads the patched code.
+The lesson extends this card again: install-time code
+execution does not need a `setup.py` or a postinstall
+script — the build-backend declaration is enough, and
+it fires on sdist builds even where wheels are absent.
+
+- [ ] Audit Python build inputs for in-tree build
+      backends: `pyproject.toml` files declaring a
+      local `build-backend` with `backend-path`
+      pointing inside the package. A backend that
+      ships with the sdist is install-time code by
+      design; treat its presence in a dependency as a
+      review trigger, not a curiosity.
+- [ ] Prefer wheels in build environments
+      (`pip install --only-binary=:all:` where the
+      dependency set allows it) and pin with hashes;
+      sdist builds are where backend hooks execute.
+      Where sdists are unavoidable, build in a
+      network-isolated environment.
+- [ ] Egress from build environments: `api.telegram.org`
+      (and any chat-bot API) has no legitimate build-time
+      caller. Alert on build hosts and CI runners
+      reaching it, and on `pip install` processes
+      spawning network connections at all.
+- [ ] Telegram-bot deployments: diff `.env` files for
+      appended `ADMIN_ID`-style entries, diff bot entry
+      points against the deployed revision, and review
+      `users`-table privilege fields (`is_admin`,
+      tier/plan/credits) for flips no operator made.
+      An unexplained PID-1 restart after a package
+      install is part of the pattern, not noise.
+- [ ] Exposure check: search requirements files,
+      lockfiles, and CI logs for pyhrev99 / pyhrev100 /
+      pyhrev101 / pyhrev102 / pyhrev200 / pyhrev201.
+      Any install is a compromise: rebuild the host or
+      container from a clean image and rotate bot
+      tokens and secrets from a different computer —
+      the payload's whole purpose is persistent admin
+      control that survives package removal.
+
 ## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
 the project issue tracker (zotero-mcp-server) — secondary, as
@@ -232,3 +295,9 @@ first-hand analyses (Bex); no maintainer advisory located.
 GitHub Advisory Database GHSA-x9hc-pc7w-4h7v
 (@neope/keyframe-sync) read directly. Microsoft Threat
 Intelligence DEUTZ SerDia analysis (2026-12-14) read directly.
+PyGhost: OSV MAL-2026-21943 / MAL-2026-22004 /
+MAL-2026-22005 as mirrored in secondary coverage
+(2026-12-17); OX Security campaign disclosure via
+secondary reporting — OX post not read directly,
+campaign framing **UNVERIFIED** beyond the MAL
+records.

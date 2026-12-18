@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1850,
-  "feedVersion": "2026.12.16",
-  "maxDateAddedSeen": "2026-12-16",
-  "note": "2026-12-16 catch-up run: catalog 2026.12.16 count 1850, released 2026-12-16T20:17:57.528Z. Last hidden stamp was 2026.12.10 / 1825. 25 entries added since: 12/16 Apple CVE-2022-32793, CVE-2022-26771; Google Chromium CVE-2024-3157; SAP NetWeaver CVE-2026-120017; Vercel Next.js CVE-2025-29927; Claris FileMaker Server CVE-2026-86934; Veeam Service Provider Console CVE-2026-58072, CVE-2026-58073; F5 BIG-IP CVE-2026-41225; Adobe Experience Manager CVE-2025-54249; Liferay CVE-2025-4576, CVE-2025-4388, CVE-2024-25608; Grafana CVE-2025-4123; ADOdb CVE-2025-46337; Apache HTTP Server CVE-2024-38474; Argo CD CVE-2024-37152; Apache Tomcat CVE-2023-45648; Zyxel CVE-2022-0342; Fortinet FortiWeb CVE-2026-142383; Cisco Secure Firewall CVE-2026-131524; Microsoft Windows HTTP.sys CVE-2026-145705. 12/15 ONLYOFFICE Workspace CVE-2026-142119; Broadcom VMware vCenter CVE-2026-123903. 12/11 Vite CVE-2026-140097. No visible KEV stamp on soc-skills web; hidden file only, sw unchanged."
+  "feedCount": 1853,
+  "feedVersion": "2026.12.17",
+  "maxDateAddedSeen": "2026-12-17",
+  "note": "2026-12-18 daily run: catalog 2026.12.17 count 1853, released 2026-12-17T20:04:47.4534Z. 3 entries added 2026-12-17: Barracuda Email Security Gateway CVE-2026-151754; Drupal Core CVE-2026-154269; Ping Identity PingAM CVE-2026-133146 (all due 2026-12-20). No visible KEV stamp on soc-skills web; hidden file only, sw unchanged."
 }

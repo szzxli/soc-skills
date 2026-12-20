@@ -1,6 +1,6 @@
 # Standing OAuth Grants Are Standing Access — Salesforce Connected Apps
 
-**Status: INTEL CARD · Salesforce advisory 20000290 NOT read directly; all incident details UNVERIFIED in this card**
+**Status: LAB CARD · Exalate incident verified from the vendor status page and the Salesforce status feed (read directly 2026-12-19); the older "Cloudworx" disablement below remains UNVERIFIED**
 **Severity:** High where connected apps hold broad data access · **No CVE cited** · **Not in CISA KEV**
 
 > Anti-inflation: reading this card = L1 at most. Evidence toward
@@ -8,7 +8,53 @@
 > tested token-revocation runbook, and one anomaly hunt over API
 > call logs with written results.
 
-## Reported, UNVERIFIED (secondary reporting)
+## Verified incident: Exalate Cloud (December 2026)
+
+- Exalate's status page (latest update 2026-12-19 12:15 CET)
+  states: on **2026-12-16** an unauthorized party accessed part
+  of the Exalate Cloud hosting environment; the access was
+  identified **2026-12-17**, access routes were closed, and
+  affected customers were notified directly. The investigation
+  is ongoing; the page does not state what data was accessed,
+  the root cause, or how many customers are affected — those
+  remain **UNVERIFIED** here.
+- **Atlassian, Salesforce, and Zendesk disabled the Exalate
+  apps and revoked access tokens** as a precaution. Sync is
+  unavailable for Jira Cloud (including Forge), Salesforce,
+  ServiceNow, and Zendesk; a weekend maintenance window
+  (2026-12-19–20) pauses all cloud nodes, with no confirmed
+  restoration timeline.
+- Salesforce's public status feed confirms its side: advisory
+  "Exalate Connected Applications" (created
+  2026-12-18T15:36:50Z, status Active) — Salesforce disabled
+  the Exalate connected app after being notified of
+  unauthorized access associated with Exalate/iDalko. The feed
+  states this is **not a Salesforce platform vulnerability**.
+- Same feed, same day: Salesforce also disabled the
+  **MyRepChat** (ionlake) connected app for suspicious
+  activity (2026-12-18T12:51:24Z) and disabled TechnoMile's
+  "TM Metrices" and "OCR Connected app" for suspicious
+  activity. Whether these share a cause with Exalate is not
+  stated — treat the clustering as a pattern signal, not a
+  confirmed link.
+- Customer actions from the Exalate status page: **do not
+  uninstall** the app/package (it cannot be reinstalled while
+  disabled); review audit logs from **2026-12-16** onward for
+  Exalate integration-user activity you cannot account for;
+  expect to re-authorize on restoration; Exalate never asks
+  for credentials or tokens (phishing warning).
+- Platform-specific steps on the page: ServiceNow — set a new
+  OAuth client secret, re-authorize, revoke old tokens (or
+  change the proxy-user password for Basic Auth); Azure
+  DevOps — delete the old client secret/PAT, revoke
+  integration-user sessions, create a new credential;
+  Freshservice/Freshdesk — issue a new API key for the proxy
+  user; GitHub — Exalate revoked token access, reauthorize.
+- Indicators of compromise are in the Exalate Trust Center
+  under NDA, not public. Plan hunts around the integration
+  user's audit trail, not around published IoCs.
+
+## Reported earlier, still UNVERIFIED (secondary reporting)
 - Secondary reporting states that Salesforce disabled a
   "Cloudworx" connected application. Salesforce advisory 20000290
   was not read directly for this card; the disablement claim is
@@ -50,7 +96,41 @@ apps still need the access they hold.
       evidence settles it; act on your own grant inventory, not on
       the unverified name.
 
+## 3. When the vendor is breached (Exalate runbook)
+
+- [ ] Do not uninstall the disabled app: while a platform has
+      it disabled, uninstalling can strand the integration
+      (no reinstall path) without reducing exposure — the
+      platform-side disablement and token revocation already
+      cut access.
+- [ ] Hunt the integration user's audit trail from the
+      vendor's stated access date (Exalate: 2026-12-16):
+      record reads/writes, sync operations, and admin
+      actions the integration user performed that your own
+      change records cannot explain.
+- [ ] Rotate what the integration held, per platform:
+      OAuth client secrets and refresh tokens, PATs, proxy-
+      user passwords and API keys; revoke integration-user
+      sessions before re-authorizing.
+- [ ] Re-authorize deliberately on restoration: confirm the
+      vendor's remediation statement first, grant the
+      narrowest scopes that work, and watch the first sync
+      cycle's audit trail.
+- [ ] Brief users on the phishing window: breach notices
+      spawn credential-harvesting mail; the vendor states it
+      never asks for credentials or tokens.
+- [ ] Record what you cannot verify: data accessed, root
+      cause, and customer count were not stated by Exalate.
+      Your exposure conclusion rests on your own audit logs,
+      not on the vendor's silence.
+
 ## Sources
-Salesforce advisory 20000290 via secondary reporting only; not
-read directly for this card. All incident details above are
+Exalate status page (status.exalate.com, read directly
+2026-12-19; latest update 2026-12-19 12:15 CET) and the
+Salesforce status feed (api.status.salesforce.com, read
+directly 2026-12-19; Exalate entry 20000297 created
+2026-12-18T15:36:50Z, MyRepChat entry 20000296 created
+2026-12-18T12:51:24Z). Salesforce advisory 20000290
+("Cloudworx") via secondary reporting only; not read
+directly. All "Cloudworx" incident details above remain
 **UNVERIFIED**.

@@ -285,6 +285,133 @@ it fires on sdist builds even where wheels are absent.
       the payload's whole purpose is persistent admin
       control that survives package removal.
 
+## December 18–19, 2026: staged launchers, .pth persistence, CDN skimmers, CI credential leaks
+
+Five supply-chain cases landed in two days. Each breaks a
+different assumption a scanner or a reviewer usually makes.
+
+**CryRaster (npm, SafeDep first-hand analysis).** On
+2026-12-18 a new npm account (`lofy0001`) published
+`raster-decode@1.0.0` and `raster-svg@1.0.0`: an 86 MB SVG
+whose `<metadata id="raster-payload">` holds a base64
+AES-256-GCM/Brotli container decrypting to a 64,269,496-byte
+NSIS Electron installer (SHA-256
+`2d453e6bb605a42dd8e96265b57b20033a08f623ae81a0c1ccab0dd973e91b2f`).
+The launcher, `raster-run`, sits in npm **staged publishing**
+as a `0.0.0-stage` placeholder — contents private until the
+publisher approves, so the kit can go live at any time while
+scanners see only two inert packages. Neither public package
+has install scripts or network calls. The installer carries
+a fake Microsoft/DigiCert certificate chain (created
+2026-12-07; Windows does not trust it, signer-name checks
+do). The loader requires Electron and ≥4 GiB RAM, exits on
+sandbox-like hostnames, fetches its second-stage key from
+`breakingxz[.]lat`, and drops the CryBound RAT
+(`cry_advanced.dll` masquerading as `advapi32.dll` in
+`%LOCALAPPDATA%\Microsoft\Windows\Caches\`, persistence via
+the `SecurityHealthSystray` Run value and
+`UserInitMprLogonScript`, C2 `artxz[.]lat`). SafeDep found
+no dependents and no GitHub usage; secondary reporting
+counted ~430 downloads per package on 2026-12-18 (likely
+mostly scanners) and both packages still on the registry on
+2026-12-19. Detection: SVG files >500 KB in `node_modules`,
+`<metadata>` with long base64, `0.0.0-stage` packages from
+new accounts, DNS to `breakingxz[.]lat` / `artxz[.]lat`, the
+Caches-folder `advapi32.dll` pair, `%APPDATA%\Microsoft\Crypto\Keys\xd.txt`.
+
+**PyPI wallet stealer (OX Security first-hand analysis).**
+Fourteen wallet-themed packages (bip39-utils,
+defi-signer-utils, eth-account-utils, eth-keychain-utils,
+eth-keystore-utils, eth-seed-utils, eth-signer-utils,
+eth-wallet-utils, py-eth-keystore, py-eth-wallet,
+py-solana-wallet, tron-wallet-utils, walletconnect-utils,
+web3-wallet-utils) were published 13:12–13:48 UTC on
+2026-12-18 under four accounts sharing one author identity
+(Garuda Labs). Version 1.0.0 steals on import (env secrets,
+`.npmrc`/`.pypirc`/`.git-credentials`/`.netrc`, Solana
+keypair, seed/mnemonic/wallet files, clipboard; one GET to
+`b1twallet[.]org/px`). Version 1.0.1 (14:08 UTC, all
+fourteen in 35 seconds) adds a **`.pth` file**, so the
+stealer runs on **every Python start** — including the
+`pip uninstall` meant to remove it. All fourteen were taken
+down by 15:19 UTC. OX's limits check matters: several
+advertised targets fail technically (keystore directories
+are not read as files; `id_rsa` is truncated at 600
+characters), but env secrets, credential files, Solana
+keypairs, and seed files are captured in full. Response:
+search environments, lockfiles, and CI caches for the 14
+names; delete the `.pth` (or the whole venv) **before**
+running Python there again; rotate SSH keys, npm/PyPI
+tokens, git credentials, and move funds from any wallet
+whose material was on the host.
+
+**jsDelivr payment skimmers (Report URI first-hand
+analysis).** Eleven malicious loaders across nine GitHub
+accounts, served via `cdn.jsdelivr.net/gh/`, drew 1,061,562
+requests in 30 days (jsDelivr stats); eight were still
+served on 2026-12-18. Loaders masquerade as libraries (one
+carries a genuine Vue banner), register a `ChatSDK` global,
+wait for checkout elements, open a **WebRTC data channel**
+to a hardcoded peer, `eval` the received second stage, and
+exfiltrate over the same channel — no HTTP collection
+endpoint, and CSP `connect-src` does not govern WebRTC.
+jsDelivr itself was not compromised; the files live in
+attacker GitHub repos. One live victim site is confirmed;
+other repo-name associations are explicitly unconfirmed,
+and request counts are not victim or card counts. Defenses:
+audit every `cdn.jsdelivr.net/gh/` reference, pin to
+immutable commits with SRI, scope CSP `script-src` to
+paths, drop `'unsafe-eval'`, and treat an unexpected
+`ChatSDK` global or WebRTC on checkout pages as an
+investigation trigger. Keep historical script evidence —
+the loader you remove today is the only proof of what ran.
+
+**AWS Lambda Deploy GitHub Action <1.2.0 (AWS bulletin
+2026-234).** CVE-2026-155687: a symlink in the artifact
+directory pointing outside it leaks the deploy role's
+temporary AWS credentials. CVE-2026-155688: the checkout's
+persisted GitHub token is packaged into the function,
+readable by anyone with function read access. Fixed in
+1.2.0. Workarounds: no outward symlinks; deploy a
+build-output directory without a Git checkout, or set
+`persist-credentials: false`. The general rule: what your
+CI checks out is what your artifact ships — audit deploy
+artifacts for `.git` content and credential files, not
+just source.
+
+**tencent-pcmgr-mcp (npm, GHSA-7x2r-9frc-mwc6).** The
+GitHub Advisory Database flags versions 1.0.6 / 1.0.8 /
+1.0.9 / 1.0.11 as malware (published 2026-12-18, no patched
+version, no behavior detail published). The advisory's
+guidance is the standard full-compromise text: rotate all
+secrets from a different computer. The package name
+implies a Tencent PC-manager MCP server; publisher identity
+is **UNVERIFIED** here — do not attribute it to Tencent.
+MCP servers run with the user's full local privileges and
+are installed by name from registries; treat MCP package
+provenance with the same suspicion as any executable
+dependency, and inventory which MCP servers your agents
+actually load.
+
+- [ ] Search lockfiles, CI caches, and `node_modules` for
+      `raster-svg`, `raster-decode`, `raster-run`; any
+      `0.0.0-stage` dependency from a new account is a
+      review trigger even while inert.
+- [ ] Search Python environments for the 14 PyPI names and
+      for unexpected `.pth` files in `site-packages`; a
+      `.pth` that imports a package you do not recognize
+      is persistence until proven otherwise.
+- [ ] Audit web properties for `cdn.jsdelivr.net/gh/`
+      script references; pin commits + SRI, and snapshot
+      current loader files as evidence before changing
+      them.
+- [ ] Audit GitHub Actions deploy steps for artifact
+      contents: symlinks pointing outside the artifact
+      dir, `.git` directories, persisted checkout tokens.
+- [ ] Inventory MCP servers across agent configs; remove
+      any you cannot attribute to a publisher you trust,
+      and pin versions you keep.
+
 ## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
 the project issue tracker (zotero-mcp-server) — secondary, as
@@ -300,4 +427,12 @@ MAL-2026-22005 as mirrored in secondary coverage
 (2026-12-17); OX Security campaign disclosure via
 secondary reporting — OX post not read directly,
 campaign framing **UNVERIFIED** beyond the MAL
-records.
+records. December 18–19, 2026 section: SafeDep CryRaster
+analysis read directly (2026-12-19); OX Security PyPI
+wallet-stealer analysis read directly (2026-12-19);
+Report URI jsDelivr skimmer analysis read directly
+(2026-12-19); AWS Security Bulletin 2026-234 (Lambda
+Deploy) read directly; GitHub Advisory Database
+GHSA-7x2r-9frc-mwc6 read directly (2026-12-19). CryRaster
+download counts and registry status on 2026-12-19 via
+secondary reporting, **UNVERIFIED** against the registry.

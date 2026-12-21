@@ -1,7 +1,7 @@
 # The Proxy Reads the Body Twice — LiteLLM AI Gateway, December 2026
 
 **Status: LAB CARD · all five BerriAI advisories read directly (2026-12-19); fixed-release dates from PyPI**
-**Severity:** Critical chain (any virtual key → provider keys, master key, container code execution) · **No CVE assigned** · **Not in CISA KEV** (catalog 2026.12.18; no exploitation reported in the advisories)
+**Severity:** Critical chain (any virtual key → provider keys, master key, container code execution) · **No CVE assigned to the five-advisory chain; a separate SSRF now carries CVE-2026-156181** · **Not in CISA KEV** (catalog 2026.12.18; no exploitation reported in the advisories)
 
 > Anti-inflation: reading this card = L1 at most. Evidence toward
 > L2 is a gateway inventory (version, database or not, spend/error
@@ -57,6 +57,16 @@
   internal or cloud-metadata addresses and return responses.
   Needs an attacker-operated or compromised OAuth MCP server
   using discovery.
+- **CVE-2026-156181 (GHSA-mr5r-2ffj-28wp, CNA record read
+  directly 2026-12-20)** — a separate SSRF: any API-key
+  holder can reach internal addresses through the Gemini
+  managed-agents `/v1beta/agents` routes. CVSS v3.1 8.8 /
+  v4.0 8.7. Affected: 1.87.0–<1.108.25, 1.109.0–<1.112.2,
+  1.113.0.dev1–<1.113.0rc2 — so the December fixed builds
+  below also clear it, but a proxy that took only the
+  November builds (1.108.21 / 1.111.1) is still exposed.
+  This CVE is distinct from the 9.9-rated chain above,
+  which still has no CVE.
 - **Fixed:** **1.108.33 / 1.112.9 / 1.113.7 / 1.114.1**
   (published on PyPI 2026-12-18; 1.114.0 is affected).
   Private-registry images `v1.108.23-lts-enterprise.1` /

@@ -10,20 +10,29 @@
 
 ## Verified incident: Exalate Cloud (December 2026)
 
-- Exalate's status page (latest update 2026-12-19 12:15 CET)
-  states: on **2026-12-16** an unauthorized party accessed part
-  of the Exalate Cloud hosting environment; the access was
-  identified **2026-12-17**, access routes were closed, and
-  affected customers were notified directly. The investigation
-  is ongoing; the page does not state what data was accessed,
-  the root cause, or how many customers are affected — those
-  remain **UNVERIFIED** here.
+- Exalate's status page states: on **2026-12-16** an
+  unauthorized party accessed part of the Exalate Cloud
+  hosting environment; the access was identified
+  **2026-12-17**, access routes were closed, and affected
+  customers were notified directly.
+- **Update 2026-12-20 (vendor FAQ and status page, read
+  directly):** database access ran 2026-12-16 19:27 to
+  2026-12-17 05:47 CET, and a **full backup of each node was
+  created at the intruder's instruction** between
+  2026-12-16 22:59 and 2026-12-17 03:03 CET. Exalate states
+  there is no evidence the backup was copied out, but treats
+  the data as at risk: connection credentials, names and
+  emails in synced items, last-synced copies, and sync
+  rules/scripts. A Classic security update (5.39.1) is
+  published; a Light RCA is due 2026-12-21 and a Deep RCA
+  2026-12-30. Note the detection gap the vendor states
+  plainly: the Jira audit log records changes, not reads —
+  a read-only exfiltration path leaves no audit trail there.
 - **Atlassian, Salesforce, and Zendesk disabled the Exalate
-  apps and revoked access tokens** as a precaution. Sync is
-  unavailable for Jira Cloud (including Forge), Salesforce,
-  ServiceNow, and Zendesk; a weekend maintenance window
-  (2026-12-19–20) pauses all cloud nodes, with no confirmed
-  restoration timeline.
+  apps and revoked access tokens** as a precaution. Status
+  update 2026-12-20 20:34 CET: **Zendesk is restored**
+  (re-authorize, then run a test sync); Jira Cloud and
+  Salesforce remain unavailable.
 - Salesforce's public status feed confirms its side: advisory
   "Exalate Connected Applications" (created
   2026-12-18T15:36:50Z, status Active) — Salesforce disabled

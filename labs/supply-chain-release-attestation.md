@@ -393,10 +393,112 @@ provenance with the same suspicion as any executable
 dependency, and inventory which MCP servers your agents
 actually load.
 
+## December 20, 2026: fork-PR CI execution, fake-fix malware, CDN skimmer spread
+
+**Fork-PR CI execution campaign (StepSecurity and SafeDep
+first-hand analyses).** Two waves of malicious pull requests
+from throwaway accounts tried to make other projects' CI and
+preview builds run attacker code. Wave 1 (account
+`massimotest2028`, 2026-12-18 17:52Z–12-19 17:51Z): 20 PRs
+across 11 repositories, none merged. Two executions are
+confirmed: a `workflow_run` in gemini-cli ran the fork's
+script with `GEMINI_API_KEY` in scope (the encrypted key sat
+in public artifact 17259817580, expiring 2026-12-25), and
+genesis-world built a malicious Python backend (artifact
+17312125460, expiring 2026-12-26). Seven Vercel/Netlify
+preview executions are **inferred** from build timing, not
+directly observed; two targets' outcomes are unknown.
+Wave 2 (account `nespresso2020`, created 2026-12-20):
+14 PRs across 11 projects; genesis-world ran attacker code
+twice more, several preview builds ran, one payload crashed
+on its own quoting typo before executing, and two targets
+blocked it. Wave-2 exfiltration went to per-PR webhook.site
+URLs via a `postinstall` script (`_env_check.cjs`); no
+secret theft is confirmed, and whether the two accounts
+share an operator is **UNVERIFIED**. Both vulnerable
+workflows were still unchanged on 2026-12-20. The lesson is
+structural: `workflow_run` and preview deployments execute
+fork code with your secrets and your build identity — treat
+every fork PR as untrusted code execution, gate preview
+builds, and never let a fork-triggered job see production
+secrets.
+
+**Fake-fix PowerShell malware in GitHub issues
+(BleepingComputer, 2026-12-19).** Attackers reply to real
+issue threads with a "fix" tailored to the thread's error
+text; the one-line PowerShell assembles `syslog[.]sbs`,
+downloads a loader ZIP from 135.126.63[.]96, and drops
+`runtime.exe` posing as the Sysinternals WinObj tool. The
+final payload is undetermined. Scale figures (50 comments,
+36 accounts, 45 repositories) come from one unnamed
+researcher and are **UNVERIFIED**; at least one issue author
+appears to have run the command. Detection is procedural:
+any "run this one-liner" reply in an issue thread is hostile
+until the account and the payload are verified.
+
+**RenCommerce CDN skimmer (Sansec, updated 2026-12-20;
+Report URI, 2026-12-19).** The shared jQuery file on
+`cdn.rencdn.com` was modified on 2026-11-25 07:34 UTC and
+was still being served on 2026-12-20. Sansec confirms 220
+infected stores; Report URI counted 285 storefronts —
+report both numbers with their sources, they measure
+different things. Infected SHA-256
+`e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038`;
+clean `c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103`.
+The skimmer talks to a WebRTC server at 187.52.42.25
+(UDP 40000) — the same server as the jsDelivr loaders
+above — and triggers on hover/click of the Place order
+button, so abandoned checkouts are exposed too. The
+jsDelivr leg is contained (reported accounts suspended
+2026-12-18; relay repos no longer serve), but the
+RenCommerce leg is not: a shared CDN file is a single point
+whose compromise is every customer's compromise. Pin and
+hash-check shared scripts; a jQuery file that changes
+without a release is an incident.
+
+**UserWay widget (Reflectiz, updated 2026-12-20).** A
+compromised accessibility widget served a malicious payload
+intermittently until about 14:45 UTC on 2026-12-17; the
+target list grew from 9 to 16 domains, and the loader made
+plain HTTPS calls before switching to WebRTC. Indicators:
+`bigbullmarketing.com`, `northbridgeads.com`,
+`hgnklghtu.top`, 45.207.207.184/.185, 23.145.248.87.
+Payment-data theft is **not established** — treat this as a
+widget-integrity case, not a confirmed card breach.
+
+**qorin-ui PyPI campaign (OSV MAL-2026-22090, read
+directly for `cobalt-sync`).** The verified package steals
+on install and import, resolves its C2 URL through a
+Polygon contract `eth_call` (so blocklists age badly), and
+persists via `~/.cache/ms-services/cbs.py` plus Run-key /
+autostart entries. Six further package names come from
+aggregator reporting and are **UNVERIFIED** at primary
+records here; hunt the verified name and the persistence
+paths, and treat the rest as leads.
+
+**Small registry updates (GitHub Advisory Database and npm
+registry, read directly 2026-12-20).** `terafactory`
+0.1.0-alpha.5/6/7 flagged as malware (GHSA-2458-7gqw-9p7x);
+`@corca-org/ceal-win32-x64` 1.1.3 flagged as malware
+(GHSA-mpc4-9vg3-j48w); `tencent-pcmgr-mcp` 1.0.6/1.0.8/
+1.0.9/1.0.11 remain flagged (GHSA-7x2r-9frc-mwc6) and are
+absent from the registry, while 1.0.7, 1.0.10, and
+1.0.12–1.0.15 are still listed — unflagged is not the same
+as reviewed.
+
 - [ ] Search lockfiles, CI caches, and `node_modules` for
       `raster-svg`, `raster-decode`, `raster-run`; any
       `0.0.0-stage` dependency from a new account is a
       review trigger even while inert.
+- [ ] Audit `workflow_run` and preview-deploy triggers:
+      fork code must never run with production secrets;
+      require maintainer approval before preview builds on
+      fork PRs.
+- [ ] Hash-check shared CDN scripts (jQuery and similar)
+      against known-good digests; alert on change without
+      a release.
+- [ ] Search Python environments for `cobalt-sync` and the
+      `~/.cache/ms-services/cbs.py` persistence path.
 - [ ] Search Python environments for the 14 PyPI names and
       for unexpected `.pth` files in `site-packages`; a
       `.pth` that imports a package you do not recognize
@@ -436,3 +538,15 @@ Deploy) read directly; GitHub Advisory Database
 GHSA-7x2r-9frc-mwc6 read directly (2026-12-19). CryRaster
 download counts and registry status on 2026-12-19 via
 secondary reporting, **UNVERIFIED** against the registry.
+December 20, 2026 section: StepSecurity fork-PR analysis
+and SafeDep wave-2 analysis read directly (2026-12-20);
+BleepingComputer fake-fix report read directly
+(2026-12-19) — its scale counts are single-source,
+**UNVERIFIED**; Sansec RenCommerce analysis (updated
+2026-12-20) and Report URI analysis (2026-12-19) read
+directly; Reflectiz UserWay analysis (updated 2026-12-20)
+read directly; OSV MAL-2026-22090 read directly for
+`cobalt-sync` only; GHSA-2458-7gqw-9p7x,
+GHSA-mpc4-9vg3-j48w, GHSA-7x2r-9frc-mwc6 and the npm
+registry listing for tencent-pcmgr-mcp read directly
+(2026-12-20).

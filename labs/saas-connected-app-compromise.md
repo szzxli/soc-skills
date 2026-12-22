@@ -1,6 +1,6 @@
 # Standing OAuth Grants Are Standing Access — Salesforce Connected Apps
 
-**Status: LAB CARD · Exalate incident verified from the vendor status page and the Salesforce status feed (read directly 2026-12-19); the older "Cloudworx" disablement below remains UNVERIFIED**
+**Status: LAB CARD · Exalate incident verified from the vendor status page and the Salesforce status feed (read directly 2026-12-19); Ivanti ITSM Cloud suspension verified from the vendor status page (read directly 2026-12-21), advisory details as reported; the older "Cloudworx" disablement below remains UNVERIFIED**
 **Severity:** High where connected apps hold broad data access · **No CVE cited** · **Not in CISA KEV**
 
 > Anti-inflation: reading this card = L1 at most. Evidence toward
@@ -62,6 +62,42 @@
 - Indicators of compromise are in the Exalate Trust Center
   under NDA, not public. Plan hunts around the integration
   user's audit trail, not around published IoCs.
+
+## Second incident: Ivanti Neurons for ITSM Cloud (December 2026)
+
+Same standing-access pattern, different credential shape: shared
+integration secrets instead of OAuth grants.
+
+- **Verified from Ivanti's status page (read directly
+  2026-12-21):** Ivanti proactively suspended its cloud-hosted
+  ITSM service to contain a security incident (notice
+  2026-12-21 03:22 UTC; still unresolved at last check, no
+  restoration estimate). The status history shows a security
+  investigation in the WAZ landscape from 2026-12-19, with
+  landscapes locked globally as a precaution. The detailed
+  incident article is behind a customer login.
+- **As reported from Ivanti's customer advisory** (The Hacker
+  News, 2026-12-21; advisory itself not directly read):
+  attackers accessed a database of credentials customers shared
+  with the platform for integrations, and harvested credentials
+  were used against a limited number of customer environments.
+  Nomios UK observed failed and successful application-credential
+  sign-ins to Microsoft Entra apps tied to ITSM integrations
+  from about 01:38 UTC on 2026-12-20, followed by Microsoft
+  Graph requests within each app's existing permissions. The
+  advisory lists 23 suspected malicious IPs. Ivanti does not
+  currently believe a zero-day was involved. Attribution to
+  automated tooling including "ARTEX" is **UNVERIFIED** — no
+  evidence published.
+- Hunt translation for any ITSM Cloud customer: inventory every
+  Entra app registration / service principal tied to an ITSM
+  integration; hunt service-principal sign-ins from 2026-12-17
+  onward (application-credential sign-ins bypass user MFA by
+  design, so source IP and timing are the signal); review Graph
+  activity for high-risk permissions actually exercised
+  (Mail.ReadWrite, Mail.Send, User.Read.All, Directory.Read.All);
+  rotate every shared integration secret, not only the ones with
+  observed misuse.
 
 ## Reported earlier, still UNVERIFIED (secondary reporting)
 - Secondary reporting states that Salesforce disabled a
@@ -134,6 +170,11 @@ apps still need the access they hold.
       not on the vendor's silence.
 
 ## Sources
+Ivanti cloud status page (status.ivanticloud.com, read directly
+2026-12-21; suspension notice 2026-12-21 03:22 UTC) and The
+Hacker News reporting of Ivanti's customer advisory and the
+Nomios UK SOC advisory (2026-12-21; advisory not directly read,
+details marked as reported, ARTEX attribution UNVERIFIED).
 Exalate status page (status.exalate.com, read directly
 2026-12-19; latest update 2026-12-19 12:15 CET) and the
 Salesforce status feed (api.status.salesforce.com, read

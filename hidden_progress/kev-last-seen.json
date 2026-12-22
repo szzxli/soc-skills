@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1853,
-  "feedVersion": "2026.12.17",
-  "maxDateAddedSeen": "2026-12-17",
-  "note": "2026-12-18 daily run: catalog 2026.12.17 count 1853, released 2026-12-17T20:04:47.4534Z. 3 entries added 2026-12-17: Barracuda Email Security Gateway CVE-2026-151754; Drupal Core CVE-2026-154269; Ping Identity PingAM CVE-2026-133146 (all due 2026-12-20). No visible KEV stamp on soc-skills web; hidden file only, sw unchanged."
+  "feedCount": 1861,
+  "feedVersion": "2026.12.18",
+  "maxDateAddedSeen": "2026-12-18",
+  "note": "2026-12-21 sync: catalog 2026.12.18 count 1861, released 2026-12-18T19:46:51.5617Z. 8 entries added 2026-12-18 (Mitel MiCollab/MiVoice set, federal due 2026-12-21). Zero additions 2026-12-19/20/21. Watermark synced from 2026.12.17/1853; no visible KEV stamp on soc-skills web, hidden file only."
 }

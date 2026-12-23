@@ -514,6 +514,61 @@ as reviewed.
       any you cannot attribute to a publisher you trust,
       and pin versions you keep.
 
+## December 22, 2026: pymilvus 3.0.6 — automation account + Trusted Publishing, stealer crippled by its own bugs
+
+Same shape as pyxcp/zotero above, one step further: the compromised
+identity was the project's own automation account, and the payload
+targeted AI-tool credentials alongside cloud keys. Semgrep's
+analysis (read directly 2026-12-22) reports:
+
+- On 2026-12-22, `pymilvus` **3.0.6** (official Python SDK for the
+  Milvus vector database) was published to PyPI with a credential
+  stealer prepended to `pymilvus/__init__.py`; a matching build,
+  **3.1.0rc122**, went to TestPyPI. Last known clean version:
+  **3.0.5**. PyPI pulled 3.0.6 within roughly half an hour.
+- Timeline (UTC): 06:59 the `sre-ci-robot` automation account forks
+  the repo; 07:02 opens a probe PR, closed unmerged 07:04; 07:06 an
+  unsigned commit pushes ~163 lines straight to master and the
+  TestPyPI workflow publishes; 07:24 a v3.0.6 GitHub release triggers
+  the Trusted Publishing workflow, which builds and uploads exactly
+  as designed; 07:25 a revert makes master look clean while PyPI
+  still serves the malicious release; 07:50–07:59 PyPI removes it.
+- The payload ran on `import pymilvus` in a background daemon
+  thread, stdlib only, silent. Collection targets: all environment
+  variables plus `/proc/1/environ`, shell history/startup files,
+  `~/.aws`, `~/.azure`, `~/.kube`, `~/.vault-token`, Git/GitLab
+  credentials, and AI tool config (`~/.claude`, `~/.codex`,
+  `~/.openai`, Gemini/OpenCode/OpenClaw). Intended exfiltration:
+  gzipped JSON POST over plain HTTP to `131.162.125.176:8080`.
+- Two bugs in the attacker's code stopped it before anything was
+  sent: a mixed-type directory list raised `ValueError` outside the
+  inner handler, and the cleanup deleted names the thread still
+  needed. Semgrep states no evidence of successful exfiltration
+  from this release. How the automation account was compromised is
+  **UNVERIFIED** — nobody has publicly explained it, so do not
+  assume access is lost.
+
+Checklist additions:
+
+- [ ] Search lockfiles, SBOMs, container images, CI caches, and
+      internal mirrors for `pymilvus==3.0.6` / `3.1.0rc122`.
+      Check installed versions from package metadata, never by
+      importing the package.
+- [ ] Grep installed `pymilvus/__init__.py` files for
+      `131.162.125.176`; block that address and review egress/proxy
+      logs from 2026-12-22 07:00 UTC for port-8080 connections.
+- [ ] Pin `pymilvus==3.0.5`, rebuild affected environments from
+      clean caches, and purge copies PyPI removal cannot reach
+      (mirrors, caches, images built during the window).
+- [ ] Rotate credentials reachable from any host that imported
+      3.0.6 anyway — production secrets, cloud keys, and AI service
+      tokens first. "The stealer crashed" is a finding about this
+      build, not a clearance.
+- [ ] Audit your own automation accounts: who can push unsigned
+      commits to the release branch, and does a release tag alone
+      trigger Trusted Publishing with no reviewer gate? That
+      combination is the whole vulnerability here.
+
 ## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
 the project issue tracker (zotero-mcp-server) — secondary, as
@@ -550,3 +605,6 @@ read directly; OSV MAL-2026-22090 read directly for
 GHSA-mpc4-9vg3-j48w, GHSA-7x2r-9frc-mwc6 and the npm
 registry listing for tencent-pcmgr-mcp read directly
 (2026-12-20).
+December 22, 2026 section: Semgrep pymilvus analysis read
+directly (2026-12-22); automation-account compromise vector
+**UNVERIFIED** beyond that analysis.

@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1861,
-  "feedVersion": "2026.12.18",
-  "maxDateAddedSeen": "2026-12-18",
-  "note": "2026-12-21 sync: catalog 2026.12.18 count 1861, released 2026-12-18T19:46:51.5617Z. 8 entries added 2026-12-18 (Mitel MiCollab/MiVoice set, federal due 2026-12-21). Zero additions 2026-12-19/20/21. Watermark synced from 2026.12.17/1853; no visible KEV stamp on soc-skills web, hidden file only."
+  "feedCount": 1863,
+  "feedVersion": "2026.12.22",
+  "maxDateAddedSeen": "2026-12-22",
+  "note": "2026-12-22 sync: catalog 2026.12.22 count 1863, released 2026-12-22T17:44:22.387Z. 2 entries added 2026-12-22 (ServiceNow CVE-2026-138442, Apple CVE-2026-145459; federal due 2026-12-25, forensic triage Yes). Both already tracked in soc-home-lab (pack + intel); flipped to in-KEV there. Watermark synced from 2026.12.18/1861."
 }

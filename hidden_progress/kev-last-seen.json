@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1863,
-  "feedVersion": "2026.12.22",
-  "maxDateAddedSeen": "2026-12-22",
-  "note": "2026-12-22 sync: catalog 2026.12.22 count 1863, released 2026-12-22T17:44:22.387Z. 2 entries added 2026-12-22 (ServiceNow CVE-2026-138442, Apple CVE-2026-145459; federal due 2026-12-25, forensic triage Yes). Both already tracked in soc-home-lab (pack + intel); flipped to in-KEV there. Watermark synced from 2026.12.18/1861."
+  "feedCount": 1867,
+  "feedVersion": "2026.12.23",
+  "maxDateAddedSeen": "2026-12-23",
+  "note": "2026-12-23 sync: catalog 2026.12.23 count 1867, released 2026-12-23T17:48:01.4745Z. 4 entries added 2026-12-23 (Quantum CatDV CVE-2026-156441/156442, Movable Type CVE-2026-125615/144980; federal due 2026-12-26). CatDV pair and CVE-2026-144980 already tracked in soc-home-lab, flipped to in-KEV; CVE-2026-125615 added to the Movable Type pack. Watermark synced from 2026.12.22/1863."
 }

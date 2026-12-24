@@ -569,6 +569,72 @@ Checklist additions:
       trigger Trusted Publishing with no reviewer gate? That
       combination is the whole vulnerability here.
 
+## December 22–23, 2026: QuickFetch — third-party script skimmers, WebRTC exfiltration
+
+Sansec's analysis (read directly 2026-12-23; published
+2026-12-22, updated with December 23 targets) reports:
+
+- The **QuickFetch** group, active since at least June 2026,
+  moved from small webshops to supply-chain attacks in October
+  and to large retailers and ticket sellers in December. The
+  method is one added line or block in a legitimate JavaScript
+  file — most altered files since October sat in cloud storage
+  (Amazon S3, Microsoft Azure, Google Cloud), which Sansec
+  reads as stolen storage keys or writable storage; how access
+  was obtained in each case is **UNVERIFIED**.
+- On **2026-12-21** attackers changed two scripts hosted by
+  privacy vendor **Clarip**, running on Barnes & Noble,
+  SparkNotes, Paper Source, Tattered Cover, Joseph-Beth,
+  Music & Arts, and Musician's Friend; both were reported and
+  cleaned the same day. Card theft at Barnes & Noble is not
+  confirmed by Sansec.
+- On **2026-12-22** Sansec found a card skimmer on **DigiCert's**
+  shopping cart, injected through TransPerfect's **OneLink**
+  translation service: OneLink hosts a per-customer settings
+  file that can contain custom JavaScript, and the attacker
+  added code to DigiCert's file in every language version. The
+  files of 77 other OneLink customers checked were clean.
+  Sansec describes the cart only; nothing in the report
+  indicates certificate issuance was touched, and no DigiCert
+  or TransPerfect statement had surfaced as of 2026-12-23
+  reporting.
+- December 23 updates add Supré (via SkyGlue) and Homary /
+  Xcaret (via Preciso). Earlier linked targets include
+  Fandango, Gap, Lowe's, Spectrum, and the UserWay widget.
+- Skimmer mechanics that matter for detection: a per-victim
+  loader checks the page address and only activates on the
+  target checkout path; since October it opens a **WebRTC**
+  connection to the attacker's server, receives the skimmer
+  through that connection (the skimmer never appears as a
+  file), encrypts card details with one fixed RSA public key
+  shared across attacks, and sends them back the same way.
+  WebRTC is not an HTTP request, so request-only monitoring
+  misses the theft, and a Content Security Policy `connect-src`
+  rule does not block WebRTC.
+
+Checklist additions:
+
+- [ ] Inventory every third-party script and every vendor-hosted
+      settings/config file that can inject JavaScript into your
+      pages (translation, privacy, accessibility, analytics,
+      ads) — the injection point may be a settings file you do
+      not think of as code.
+- [ ] Snapshot and diff those vendor files on a schedule; alert
+      on any change you did not make, including per-language
+      variants.
+- [ ] Audit cloud storage holding web assets (S3 / Azure / GCS):
+      who can write, are keys scoped and rotated, is any bucket
+      publicly writable? One added line in a legitimate file is
+      the whole attack.
+- [ ] On checkout pages, monitor for WebRTC peer connections
+      and `eval`-executed code arriving outside your own
+      bundles; treat WebRTC + eval on a payment page as a
+      skimmer lead until attributed.
+- [ ] Do not rely on CSP `connect-src` or HTTP egress logs
+      alone for skimmer detection — QuickFetch exfiltrates over
+      WebRTC precisely where those controls are blind.
+
+
 ## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
 the project issue tracker (zotero-mcp-server) — secondary, as
@@ -607,4 +673,8 @@ registry listing for tencent-pcmgr-mcp read directly
 (2026-12-20).
 December 22, 2026 section: Semgrep pymilvus analysis read
 directly (2026-12-22); automation-account compromise vector
-**UNVERIFIED** beyond that analysis.
+**UNVERIFIED** beyond that analysis. December 22–23, 2026
+section: Sansec QuickFetch analysis read directly (2026-12-23);
+per-case storage-access vector **UNVERIFIED** beyond that
+analysis; no DigiCert/TransPerfect statement located as of
+2026-12-23.

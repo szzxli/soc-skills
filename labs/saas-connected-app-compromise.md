@@ -1,6 +1,6 @@
 # Standing OAuth Grants Are Standing Access — Salesforce Connected Apps
 
-**Status: LAB CARD · Exalate incident verified from the vendor status page and the Salesforce status feed (read directly 2026-12-19); Ivanti ITSM Cloud suspension verified from the vendor status page (read directly 2026-12-21), advisory details as reported; the older "Cloudworx" disablement below remains UNVERIFIED**
+**Status: LAB CARD · Exalate incident verified from the vendor status page and the Salesforce status feed (read directly 2026-12-19); Ivanti ITSM Cloud suspension verified from the vendor status page (read directly 2026-12-21), advisory details as reported; Microsoft Storm-3429 analysis read directly 2026-12-23; the older "Cloudworx" disablement below remains UNVERIFIED**
 **Severity:** High where connected apps hold broad data access · **No CVE cited** · **Not in CISA KEV**
 
 > Anti-inflation: reading this card = L1 at most. Evidence toward
@@ -89,6 +89,35 @@ integration secrets instead of OAuth grants.
   currently believe a zero-day was involved. Attribution to
   automated tooling including "ARTEX" is **UNVERIFIED** — no
   evidence published.
+- **Update 2026-12-22 (Microsoft Threat Intelligence, read
+  directly 2026-12-23):** Microsoft tracks the campaign as
+  **Storm-3429** and assesses the actor used an agentic
+  offensive framework (AOF) to automate it. Earliest successful
+  service-principal sign-in observed: **2026-12-18 08:13 UTC**,
+  to an app named "Ivanti Entra ID Connector"; a broader wave
+  ran 2026-12-19 22:16 to 12-20 ~05:46 UTC from 23 IP addresses
+  in one Hong Kong ASN. Most sign-in attempts succeeded,
+  suggesting valid secrets were already in hand. The actor
+  mapped tenants through Microsoft Graph (users, roles, apps,
+  service principals, Intune devices where permitted),
+  searched mailboxes for credential terms (password, secret,
+  VPN, SQL, API key) and retrieved selected messages, and —
+  the persistence step that outlives rotation of the Ivanti
+  secret — **added client secrets and certificates to other
+  applications and service principals** (new secrets expiring
+  December 2028, certificates January 2027), then signed in
+  with several of them. Where compromised apps had Azure
+  access, it retrieved storage account keys and AKS cluster
+  credentials and tried to list Key Vault secrets. Because
+  each customer registers its own single-tenant app, **only
+  the tenant owner can rotate, restrict, or disable these
+  registrations** — Ivanti cannot do it for you. Hunt
+  additions: Entra directory audit logs for credential
+  additions to any app/service principal from 2026-12-18
+  onward, joined to the sign-in that issued the token;
+  Graph `$search` mailbox queries with credential terms;
+  service-principal sign-ins whose `ServicePrincipalCredentialKeyId`
+  does not match a credential you created.
 - Hunt translation for any ITSM Cloud customer: inventory every
   Entra app registration / service principal tied to an ITSM
   integration; hunt service-principal sign-ins from 2026-12-17
@@ -170,8 +199,11 @@ apps still need the access they hold.
       not on the vendor's silence.
 
 ## Sources
-Ivanti cloud status page (status.ivanticloud.com, read directly
-2026-12-21; suspension notice 2026-12-21 03:22 UTC) and The
+Microsoft Security Blog, "Storm-3429 uses AOFs and targets
+Ivanti integration credentials" (2026-12-22, read directly
+2026-12-23). Ivanti cloud status page (status.ivanticloud.com,
+read directly 2026-12-21; suspension notice 2026-12-21 03:22
+UTC) and The
 Hacker News reporting of Ivanti's customer advisory and the
 Nomios UK SOC advisory (2026-12-21; advisory not directly read,
 details marked as reported, ARTEX attribution UNVERIFIED).

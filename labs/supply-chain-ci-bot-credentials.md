@@ -75,9 +75,61 @@ is every credential reachable from any workflow the bot could start.
       settles it; the **UNVERIFIED** status above is the current
       record, not a finding of safety.
 
+## Update 2026-12-24 — Adoptium bot accounts, marketplace signing key used
+
+StepSecurity's Adoptium investigation (read directly
+2026-12-24; evidence cutoff about 16:30 UTC that day)
+reports:
+
+- Two Adoptium bot accounts (`eclipse-temurin-bot`,
+  `adoptium-bot`) pushed 61 commits, including reverts, to
+  11 Adoptium repositories between 12:49 and 16:03 UTC on
+  2026-12-24. Many commits added GitHub Actions workflows
+  that printed CI secrets into public job logs in an encoded
+  form log masking did not hide.
+- Targeted secrets included the apt/yum/apk repository
+  upload login, the marketplace listing signing key, Docker
+  Hub logins, bot tokens, and Jenkins tokens. One workflow
+  logged in to Adoptium's Azure subscription with
+  Contributor rights and printed live Azure access tokens.
+- The marketplace signing key was used to re-sign a modified
+  Temurin 17 Linux x64 marketplace listing whose download
+  link pointed at an outside host; the change stayed about
+  4 minutes. StepSecurity verified the forged signatures
+  against Adoptium's published marketplace public key. The
+  marketplace key is separate from the Temurin release GPG
+  key; whether the release GPG key was reached is
+  **UNVERIFIED**, as is the initial route into the bot
+  accounts and whether any consumer used the altered listing.
+- No new package was seen in the repository indexes checked
+  as of 16:15 UTC; Debian packages in the Adoptium repo are
+  not individually signed, so the leaked upload login is the
+  highest-risk path until rotation is confirmed.
+
+Checklist additions:
+
+- [ ] Pause new installs/upgrades from `packages.adoptium.net`
+      (including `adoptium-ca-certificates`) until Adoptium
+      confirms credential rotation and repository review;
+      inventory installed `temurin-*` / `adoptium-*` packages
+      and their origin repository.
+- [ ] For any Temurin archive fetched through the marketplace
+      on 2026-12-24, verify the detached release signature and
+      checksum through a trusted channel before use.
+- [ ] Audit your own bot accounts for the same shape:
+      workflow files added by automation accounts, secrets
+      printed in transformed form to public logs, and any
+      signing key reachable from a workflow a bot can start.
+      Log masking is not a control against encoded output.
+
+
 ## Sources
 Aikido reporting on the 2026-12-05 bot-account activity (read
 directly). HCP status-page material (read directly for the
 customer-notification and service-pause statements). HCSEC-2026-64
 and self-hosted scope statements: secondary reporting,
 **UNVERIFIED** in this card.
+Adoptium update: StepSecurity investigation read directly
+(2026-12-24); bot-account entry route, release GPG key
+reach, and altered-listing consumption **UNVERIFIED**
+beyond that investigation.

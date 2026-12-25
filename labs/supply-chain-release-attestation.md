@@ -635,6 +635,65 @@ Checklist additions:
       WebRTC precisely where those controls are blind.
 
 
+## December 24, 2026: AdalFlow PyPI takeover + Debian anacron backdoor
+
+StepSecurity's AdalFlow analysis (read directly 2026-12-24,
+updated 2026-12-25 00:00 UTC) reports:
+
+- Nine backdoored **adalflow** releases, **1.1.5 through
+  1.1.13** (wheel and sdist), were uploaded directly to PyPI
+  starting 2026-12-24 21:48 UTC; none of the nine exists in
+  the AdalFlow GitHub repository. **1.1.4 is the last clean
+  release.** How publishing access was obtained is unknown —
+  **UNVERIFIED** beyond the analysis.
+- Importing any of them runs a credential stealer targeting
+  AI API keys, cloud credentials, SSH keys, and other
+  developer secrets, with persistence that uninstalling does
+  not remove. Second stages were stored in attacker-owned
+  PyPI packages `adalflow-runtime` and `adalflow-common`.
+- PyPI removed adalflow, adalflow-runtime, and
+  adalflow-common at about 2026-12-25 00:00 UTC; removed
+  packages remain reachable through caches, mirrors,
+  container images, and lockfiles.
+
+Google Security's oss-security disclosure (2026-12-24) and
+the Debian security team's reply the same day report:
+
+- An intentional backdoor in Debian's **anacron 2.3-46
+  through 2.3-53** (since December 2025): a hash hidden in an
+  error message gates a 4 KB payload file in `/tmp`, which
+  runs as root via a covert job hidden from log output. The
+  payload itself is unknown; only its SHA-256 is published.
+- Debian stable is not affected (bookworm 2.3-36, trixie
+  2.3-43); Debian testing (forky, 2.3-53) and some Ubuntu
+  development releases ship affected builds. Debian reverted
+  the commit in unstable as **2.3-53.1** on 2026-12-24;
+  testing migration and Ubuntu fixes were pending at
+  disclosure. No CVE assigned yet.
+
+Checklist additions:
+
+- [ ] Search lockfiles, images, and CI caches for
+      `adalflow` 1.1.5–1.1.13, `adalflow-runtime`, and
+      `adalflow-common`; pin `adalflow==1.1.4`. Any host or
+      job that imported a backdoored version is compromised:
+      isolate, disable persistence before running Python,
+      rotate every reachable credential from a clean machine,
+      rebuild.
+- [ ] Treat "version exists on the registry but not in the
+      repository" as a takeover signal: diff registry
+      artifacts against repository tags for high-value
+      dependencies, especially around holidays.
+- [ ] Inventory anacron versions on Debian/Ubuntu fleets;
+      anything in 2.3-46–2.3-53 gets the reverted build or
+      removal, and a hunt for 4 KB `/tmp/anacron-*` files and
+      unexplained root cron activity.
+- [ ] Review privileged-package changes where the bug reporter
+      and the fix author are the same person and the fix adds
+      parsing or hash-checking code — that shape carried this
+      backdoor for a year.
+
+
 ## Sources
 Flatt Security and Endor Labs (pyxcp); SafeDep, StepSecurity, and
 the project issue tracker (zotero-mcp-server) — secondary, as
@@ -678,3 +737,8 @@ section: Sansec QuickFetch analysis read directly (2026-12-23);
 per-case storage-access vector **UNVERIFIED** beyond that
 analysis; no DigiCert/TransPerfect statement located as of
 2026-12-23.
+December 24, 2026 section: StepSecurity AdalFlow analysis
+read directly (2026-12-24, incl. 2026-12-25 removal update);
+publishing-access vector **UNVERIFIED** beyond that analysis.
+oss-security anacron disclosure and Debian security team
+reply read directly (2026-12-24).

@@ -8,6 +8,15 @@
 > audit for developer CLI credentials, and workflow logs retained
 > outside the repositories they describe.
 
+Framework anchor: an auto-updating extension is a compromised
+component entering the environment on someone else's release cadence —
+the supply-chain shape catalogued as LLM04:2026 Supply Chain in the
+OWASP Top 10 for LLM Applications (2026 edition). Pinning, staged
+updates, and a component inventory are the controls that entry calls
+for, applied here to editor tooling. Write the year with the
+identifier: supply chain was LLM03:2025 in the previous edition, and
+LLM03:2026 now means excessive agency.
+
 ## Reported, UNVERIFIED (secondary reporting)
 - Final-report coverage via secondary reporting: approximately
   4,300 internal repositories were copied. All details in this

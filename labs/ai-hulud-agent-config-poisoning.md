@@ -7,6 +7,15 @@
 > L2 is a synthetic-kit exercise in which the team follows the
 > check-before-revoke order in §3 and produces a written timeline.
 
+Framework anchors: planted agent configuration is a supply-chain entry
+point — a compromised component entering the developer's environment —
+which is LLM04:2026 Supply Chain in the OWASP Top 10 for LLM
+Applications (2026 edition). The hooks and rules it plants then grant
+the agent functionality and permissions nobody approved, the excessive
+functionality and excessive permissions root causes of LLM03:2026
+Excessive Agency. Write the year with each identifier: supply chain was
+LLM03:2025 and excessive agency was LLM06:2025 in the previous edition.
+
 ## Verified facts
 - AIR report read directly: after stealing tokens, the operators
   planted agent configuration inside victims' own repositories.

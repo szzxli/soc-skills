@@ -24,6 +24,26 @@ The runnable exercise lives in the companion repo,
 This card is the skill standard for it: what to run, what counts as evidence,
 and how a new vulnerability update re-enters the loop.
 
+## Framework anchor: LLM03:2026 Excessive Agency
+
+This card is the control side of LLM03:2026 Excessive Agency in the OWASP
+Top 10 for LLM Applications (2026 edition). That entry names three root
+causes, and each one maps to a check below:
+
+- **Excessive functionality** — tools or tool functions the task does not
+  need. Countered by the inventory and scope checks: list every granted
+  tool, remove what the task cannot justify, and gate what remains.
+- **Excessive permissions** — access broader than the task requires.
+  Countered by least-privilege scoping and approval policy: a tool that
+  stays still runs with the narrowest permissions that let it work.
+- **Excessive autonomy** — acting without a human check. Countered by the
+  pre-execution gate (`ALLOW` / `ASK` / `BLOCK`) and by monitoring the
+  event stream for actions nobody approved.
+
+Always write the year with an OWASP LLM identifier. Excessive agency was
+LLM06:2025 in the previous edition, and LLM03:2025 meant supply chain
+(now LLM04:2026), so a bare number can be read as the wrong risk.
+
 ## Five capabilities, five checks
 
 | Capability | Check in the lab | Evidence to keep |

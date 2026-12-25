@@ -157,11 +157,19 @@ notes, and inject-response write-ups — not self-assessment.
 - **L3**: Ran security monitoring and governance for a production fleet of
   AI agents under real incident pressure.
 - **Reference frameworks**: threat classes per the OWASP Top 10 for LLM
-  Applications and the OWASP Agentic AI threat taxonomy (e.g. prompt
-  injection, insecure tool use, excessive agency); governance lifecycle per
-  the NIST AI Risk Management Framework (AI RMF) Govern function. No direct
-  NICE work-role mapping yet — this domain is tracked against those public
-  frameworks until NICE publishes an agent-operations role.
+  Applications (2026 edition) and the OWASP Agentic AI threat taxonomy.
+  The D8 anchors are LLM01:2026 Prompt Injection, LLM03:2026 Excessive
+  Agency, and LLM04:2026 Supply Chain. LLM03:2026 has three root causes:
+  excessive functionality (tools the task does not need), excessive
+  permissions (broader access than the task requires), and excessive
+  autonomy (acting without a human check). Always write the year with an
+  OWASP LLM identifier: the numbers moved between editions, so an
+  identifier without a year can point at a different risk (excessive
+  agency was LLM06:2025; supply chain was LLM03:2025). Governance
+  lifecycle per the NIST AI Risk Management Framework (AI RMF) Govern
+  function. No direct NICE work-role mapping yet — this domain is tracked
+  against those public frameworks until NICE publishes an
+  agent-operations role.
 
 ## Grading iron rules
 

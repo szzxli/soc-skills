@@ -27,6 +27,15 @@ home-lab guard's coverage ledger lists as unit U24 ("intent drift
 across turns") — out of scope for the guard by design, because the
 guard scores one call against one request.
 
+Framework anchor: drift is the excessive-autonomy root cause of
+LLM03:2026 Excessive Agency (OWASP Top 10 for LLM Applications, 2026
+edition) observed over time — the agent keeps acting, and each step
+widens what it does without a fresh human check. The other two root
+causes of LLM03:2026, excessive functionality and excessive permissions,
+set the blast radius that drift can reach; this ledger records the
+autonomy side. Write the year with the identifier: excessive agency was
+LLM06:2025 in the previous edition.
+
 ## 1. Mechanics
 
 Fix the original request first: the user's words from turn one,

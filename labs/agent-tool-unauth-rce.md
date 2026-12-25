@@ -9,6 +9,16 @@
 > frameworks to "try the request" is exploit work, not SOC work — it is
 > deliberately out of scope here.
 
+Framework anchor: an unauthenticated tool-execution endpoint is
+LLM03:2026 Excessive Agency (OWASP Top 10 for LLM Applications, 2026
+edition) with the guardrails removed — excessive functionality (a shell
+or code tool registered by default), excessive permissions (execution
+as the server user, often root), and excessive autonomy (no human
+approval before the tool runs). Authentication, least-privilege tool
+scoping, and an approval gate address the three root causes in that
+order. Write the year with the identifier: excessive agency was
+LLM06:2025 in the previous edition.
+
 ## Verified facts (checked against NVD, 2026-10-20)
 
 All five entries were published to NVD on 2026-10-20 (Cognition's on

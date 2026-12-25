@@ -8,6 +8,14 @@
 > and a rotation record for every credential a compromised bot could
 > reach.
 
+Framework anchor: a compromised CI bot turns the build pipeline into
+the compromised component, which is the supply-chain shape catalogued
+as LLM04:2026 Supply Chain in the OWASP Top 10 for LLM Applications
+(2026 edition). Inventory, least-privilege scoping, and rotation of
+every credential in reach are the controls that entry calls for.
+Write the year with the identifier: supply chain was LLM03:2025 in the
+previous edition, and LLM03:2026 now means excessive agency.
+
 ## Verified facts
 - Aikido reporting read directly: on 2026-12-05, two bot accounts
   pushed malicious branches to 12 repositories.

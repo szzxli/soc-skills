@@ -77,7 +77,7 @@ Evidence-bundle JSON, structure:
 - L1: Inventories AI agents in an environment (identity, owner, model/provider, granted tools and permissions); reads agent tool-call logs; describes expected vs. anomalous agent behavior (unplanned tool use, privilege-escalation attempts, bulk or out-of-scope data access).
 - L2: Independently audited agent activity logs end to end and produced findings with evidence; applied lifecycle governance hands-on: pre-deployment evaluation against a fixed test set, least-privilege tool scoping, prompt-injection resistance checks (direct and indirect), separation between the agent's operator and its evaluator (the operator never grades their own agent), incident handling for a misbehaving agent (suspend → revoke credentials → review records), decommissioning with credential revocation and archived records.
 - L3: Ran security monitoring and governance for a production fleet of AI agents under real incident pressure.
-- Framework anchors: OWASP Top 10 for LLM Applications and the OWASP Agentic AI threat taxonomy (threat classes); NIST AI RMF Govern function (governance lifecycle).
+- Framework anchors: OWASP Top 10 for LLM Applications (2026 edition) — LLM01:2026 Prompt Injection, LLM03:2026 Excessive Agency (root causes: excessive functionality, excessive permissions, excessive autonomy), LLM04:2026 Supply Chain; always write the year with an OWASP LLM identifier, as the numbers moved between editions — and the OWASP Agentic AI threat taxonomy (threat classes); NIST AI RMF Govern function (governance lifecycle).
 
 ## §3b Behavioral dimension (process scoring)
 

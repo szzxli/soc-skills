@@ -51,6 +51,8 @@ network and is not part of the install.
 | `labs/intent-drift-ledger.py` | Intent-drift ledger: scores a recorded agent session against the original request, one ledger row per call, first threshold crossing (log-only trial) | `python3 labs/intent-drift-ledger.py <session.jsonl> [--output <ledger.jsonl>]` |
 | `labs/m365-app-identity-persistence-detect.py` | M365 / Entra app-identity persistence: privileged role grants, credential adds, cross-app bursts | `python3 labs/m365-app-identity-persistence-detect.py <audit.jsonl>` |
 
+Intel card (no detector): [MCP transport credentials must never reach the model or the public — vLLM GHSA-q476-x8pg-j728 + Flowise CVE-2026-158234](labs/mcp-credential-disclosure.md).
+
 **Quick start**
 
 1. Open the [live site](https://szzxli.github.io/soc-skills/web/?ref=gh-socskills) and take the self-assessment.

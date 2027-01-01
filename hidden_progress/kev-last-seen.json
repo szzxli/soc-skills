@@ -1,7 +1,7 @@
 {
   "baseline": "2026-10-20",
-  "feedCount": 1867,
-  "feedVersion": "2026.12.23",
-  "maxDateAddedSeen": "2026-12-23",
-  "note": "2026-12-23 sync: catalog 2026.12.23 count 1867, released 2026-12-23T17:48:01.4745Z. 4 entries added 2026-12-23 (Quantum CatDV CVE-2026-156441/156442, Movable Type CVE-2026-125615/144980; federal due 2026-12-26). CatDV pair and CVE-2026-144980 already tracked in soc-home-lab, flipped to in-KEV; CVE-2026-125615 added to the Movable Type pack. Watermark synced from 2026.12.22/1863."
+  "feedCount": 1883,
+  "feedVersion": "2026.12.31",
+  "maxDateAddedSeen": "2026-12-31",
+  "note": "2027-01-01 catch-up run: catalog 2026.12.31 count 1883, released 2026-12-31T16:00:17.7836Z. 16 entries added since 2026-12-23: 2026-12-28: SonicWall SMA1000 Appliances CVE-2026-152654; Six Apart Movable Type CVE-2026-139968; Rocket Software Rocket Terminal Emulator CVE-2026-155261. 2026-12-29: Validator Nu.Validator CVE-2026-161211; pluginsGLPI GenericObject CVE-2026-52728; GLPI Project / Teclib GLPI CVE-2020-15175; CAREL boss Supervisors CVE-2026-149358. 2026-12-30: Trellix Trellix HX Console CVE-2026-107105; Broadcom VMware vCenter CVE-2026-149566; Trellix Trellix HX Console CVE-2026-13403; Trellix Trellix HX Console CVE-2026-107101; PaperCut PaperCut NG/MF CVE-2026-94182; PaperCut PaperCut NG/MF CVE-2026-160616; PaperCut NG/MF CVE-2026-160618; PaperCut MF CVE-2026-160619. 2026-12-31: Halo Service Solutions HaloPSA CVE-2026-160777. All are marked in-KEV with hunt packs in soc-home-lab. None of these CVEs is referenced in soc-skills intel/, labs/, web/, README or MAPPING, so no lab status or links changed. Watermark synced from 2026.12.23/1867; no visible KEV stamp on soc-skills web, hidden file only, sw unchanged."
 }

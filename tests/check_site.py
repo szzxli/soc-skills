@@ -57,7 +57,7 @@ for href in ["#assess", "#grade", "verify.html", "#progress", "#labs"]:
     check(href in index.links, f"homepage links to {href}")
 check(any(a.get("data-count") == "grade-own-cta" for _, a in index.ids.values()) or 'data-count="grade-own-cta"' in idx_src,
       "grade-own-cta event hook still present")
-for pid in ["example", "assess", "grade", "labs", "progress", "domains", "sample", "support", "faq"]:
+for pid in ["example", "assess", "grade", "labs", "progress", "domains", "agent-skill-tree", "sample", "support", "faq"]:
     check(pid in index.ids, f"section/panel #{pid} exists")
 check(not index.dupes, f"no duplicate ids on homepage {index.dupes or ''}")
 # every in-page anchor resolves

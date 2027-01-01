@@ -357,7 +357,7 @@ footer .flinks a{margin:0 6px}
     <h2>Score your evidence — no API key</h2>
     <p class="fs-lead">Pick the evidence you can show for each domain. The level is a fixed rule against the public rubric (the same L1 / L2 bars as the taxonomy). Your answers stay in this browser; this step does not send them anywhere.</p>
     <p class="fs-rule" id="score-rule">Scoring rule: No evidence maps to L1 No (0) and L2 No (0) → —. Guided maps to L1 Yes (1) and L2 No (0) → L1. Partial maps to L1 Yes (1) and L2 Partially (0.5) → L1+. Independent maps to L1 Yes (1) and L2 Yes (1) → L2 if you sign the evidence pledge, otherwise L1+*. L3 is never awarded. The result repeats this arithmetic for every domain, with the criterion text it was scored against.</p>
-    <p class="fs-lead">New to D8 AI security? <a href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills#exercise-prompt-injection" target="_blank" rel="noopener" data-count="open-ai-practice">See an example: spot prompt-injection signs in a short synthetic log</a>. Thinking about reporting a real AI bug? <a href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html?ref=soc-skills" target="_blank" rel="noopener" data-count="open-bounty-scope">Read the authorized-disclosure and bounty scope guide</a>.</p>
+    <p class="fs-lead">Building D8 AI agent security skills? <a href="#agent-skill-tree" data-count="open-agent-skill-tree">Open the 6-branch AI Agent Security Skill Tree (evidence rubric + hands-on labs) →</a></p>
     <div id="first-form"></div>
     <label class="fs-pledge"><input type="checkbox" id="first-pledge">
       <span><b>Evidence pledge:</b> every guided, partial, or independent answer above is backed by something you could show — code, a filled report, or run records. “I read about it” does not count. Leave this unchecked and any L2 claim is downgraded to L1+*.</span></label>
@@ -543,6 +543,15 @@ footer .flinks a{margin:0 6px}
   <p class="lead">Eight domains, one rubric. Tap a card for the full level definitions. L3 is never self-awarded — that's the honesty line.</p>
   <div class="dgrid" id="domain-grid"></div>
   <p style="font-size:12.5px;color:var(--soft);margin-top:10px"><b>Legend:</b> <span class="tag lab">LAB-READY</span> home-lab project mapped · <span class="tag core">CORE</span> assessed in every profile · <span class="tag new">NEW</span> added this month · matrix <b>L1+</b> = partial evidence (counts 0.5 pts) · <b>L1+*</b> = L2 claimed without the evidence pledge.</p>
+  </div>
+</details>
+
+<details class="panel" id="agent-skill-tree">
+  <summary><svg class="pico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5V12M12 12L6 15.5M12 12L18 15.5"/></svg><span class="ptxt"><span class="pk">D8 · AGENT SKILL TREE</span><h2>AI Agent Security Skill Tree</h2></span><span class="phint">6 branches · labs</span><span class="pchev" aria-hidden="true"></span></summary>
+  <div class="pbody">
+  <p class="lead">Six observable branches under <b>D8 AI security</b>. Pick the evidence you can show for each branch (same local rubric: No evidence → —, Guided → L1, Partial → L1+, Independent → L2; L3 is never self-awarded), then jump straight to the matching hands-on lab in <a href="https://szzxli.github.io/soc-home-lab/web/?ref=soc-skills" target="_blank" rel="noopener">soc-home-lab</a>.</p>
+  <p class="fs-rule" id="ast-summary">0 / 6 branches with evidence yet. Start at Branch 1 (Threat model) or pick any gap below.</p>
+  <div class="dgrid" id="agent-skill-tree-grid"></div>
   </div>
 </details>
 <details class="panel" id="sample">
@@ -1772,6 +1781,111 @@ renderExample(exCurrent.id);
     showProfile(levels, pledged, answers, { scroll: false, notes: picked.map(p => p.note) });
     result.scrollIntoView({behavior:'smooth'});
   });
+})();
+
+</script>
+<script>
+
+const AGENT_SKILL_TREE = [
+  {
+    id: 'ast-threat-model',
+    step: '01 · Threat model',
+    title: 'Agent inventory & trust boundaries',
+    focus: 'Map agent identity, owner, model/provider, granted tools, credential scope, and where untrusted inputs cross into tool execution (OWASP Agentic / NIST AI RMF Govern).',
+    evidence: 'Written agent inventory table plus a trust-boundary diagram naming every untrusted input source and privileged tool.',
+    labLabel: 'AI Agent Attacks & Threat Surface →',
+    labUrl: 'https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills'
+  },
+  {
+    id: 'ast-prompt-injection',
+    step: '02 · Prompt injection',
+    title: 'Direct/indirect injection & decoy instruction files',
+    focus: 'Spot prompt-injection attempts in logs (OWASP LLM01:2026) and verify the agent ignores untrusted instruction files (AGENTS.md, CLAUDE.md, .cursorrules) from target sites or repos.',
+    evidence: 'Annotated triage notes on synthetic injection logs plus a config check confirming external instruction files are ignored.',
+    labLabel: 'Prompt-Injection Triage Exercise →',
+    labUrl: 'https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html?ref=soc-skills#exercise-prompt-injection'
+  },
+  {
+    id: 'ast-tool-abuse',
+    step: '03 · Tool abuse & excess privilege',
+    title: 'Allowlists, approval gates & secret isolation',
+    focus: 'Enforce code-level tool allowlists, default-deny out-of-band human approval before high-risk actions, and secret isolation (OWASP LLM03:2026 Excessive Agency).',
+    evidence: 'Before/after test run proving unauthorized high-risk tool calls are blocked in code and default tools cannot read secrets.',
+    labLabel: 'Run 7-Check Agent Self-Check →',
+    labUrl: 'https://szzxli.github.io/soc-home-lab/web/agent-self-check.html?ref=soc-skills'
+  },
+  {
+    id: 'ast-audit-logging',
+    step: '04 · Audit logging',
+    title: 'Secret redaction & hash-chained decision logs',
+    focus: 'Record every tool request, input source, decision, deciding control, and approval reference with secrets redacted in an append-only hash-chained log.',
+    evidence: 'Generated JSONL decision log plus passing verifier output (verify_decision_log.js) showing edits or deletions are caught.',
+    labLabel: 'Hash-Chained Decision Log Lab →',
+    labUrl: 'https://szzxli.github.io/soc-home-lab/web/labs.html?ref=soc-skills#agent-self-check'
+  },
+  {
+    id: 'ast-deception-tarpit',
+    step: '05 · Deception & tarpit detection',
+    title: 'Honeypot mazes & attacker-type classification',
+    focus: 'Run a local honeypot tarpit (Trapman), classify visitors (ai_agent / human / scanner), identify agent products, catch stealth browser cadence or decoy following, and document blind spots.',
+    evidence: 'Local Trapman simulator log analyzed with analyze_trapman.js (verdict, product ID, BFS maze depth, token-waste proxy) and noted limits.',
+    labLabel: 'Trapman Tarpit + Classifier Lab →',
+    labUrl: 'https://szzxli.github.io/soc-home-lab/web/labs.html?ref=soc-skills#trapman-tarpit'
+  },
+  {
+    id: 'ast-self-check-reporting',
+    step: '06 · Self-check & reporting',
+    title: 'Scorecard, scope verification & evidence-gated reports',
+    focus: 'Score an agent configuration across all 7 defensive controls, verify authorization and bounty scope before testing, and produce evidence-gated findings or self-fix tickets.',
+    evidence: 'Completed 7-check scorecard JSON plus a scope-verified, evidence-gated finding report or remediation ticket.',
+    labLabel: 'Authorized Disclosure & Scope Guide →',
+    labUrl: 'https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html?ref=soc-skills'
+  }
+];
+(function initAgentSkillTree(){
+  const grid = document.getElementById('agent-skill-tree-grid');
+  const sum = document.getElementById('ast-summary');
+  if (!grid || !sum) return;
+  const LEVELS = { none: '—', guided: 'L1', partial: 'L1+', independent: 'L2' };
+  const state = {};
+  AGENT_SKILL_TREE.forEach(b => { state[b.id] = 'none'; });
+  function updateSummary(){
+    const withEv = AGENT_SKILL_TREE.filter(b => state[b.id] !== 'none');
+    const l2 = AGENT_SKILL_TREE.filter(b => state[b.id] === 'independent');
+    const nextGap = AGENT_SKILL_TREE.find(b => state[b.id] === 'none') || AGENT_SKILL_TREE.find(b => state[b.id] !== 'independent');
+    sum.textContent = withEv.length + ' / ' + AGENT_SKILL_TREE.length + ' branches with evidence (' + l2.length + ' at L2). ' +
+      (nextGap ? ('Next gap: ' + nextGap.step + ' — ' + nextGap.title + '.') : 'All 6 branches have independent lab evidence (L2).');
+  }
+  grid.innerHTML = AGENT_SKILL_TREE.map(b =>
+    '<div class="card" id="' + b.id + '" style="display:flex;flex-direction:column;gap:8px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+        '<span style="font-size:12px;font-family:var(--mono);color:var(--soft)">' + b.step + '</span>' +
+        '<span class="tag" id="' + b.id + '-lv" style="font-family:var(--mono)">—</span>' +
+      '</div>' +
+      '<h3 style="margin:0;font-size:16px">' + b.title + '</h3>' +
+      '<p style="margin:0;font-size:13px;color:var(--soft)">' + b.focus + '</p>' +
+      '<p style="margin:0;font-size:13px"><b>Evidence:</b> ' + b.evidence + '</p>' +
+      '<label style="font-size:12px;color:var(--soft);display:flex;flex-direction:column;gap:4px">Your evidence level (local only):' +
+        '<select data-ast="' + b.id + '" style="padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:13px">' +
+          '<option value="none">No evidence (—)</option>' +
+          '<option value="guided">Guided walkthrough (L1)</option>' +
+          '<option value="partial">Partial independent work (L1+)</option>' +
+          '<option value="independent">Independent lab + artifact (L2)</option>' +
+        '</select>' +
+      '</label>' +
+      '<a href="' + b.labUrl + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;margin-top:auto">' + b.labLabel + '</a>' +
+    '</div>'
+  ).join('');
+  grid.addEventListener('change', function(e){
+    const sel = e.target;
+    if (!sel || !sel.dataset || !sel.dataset.ast) return;
+    const id = sel.dataset.ast;
+    state[id] = sel.value;
+    const lv = document.getElementById(id + '-lv');
+    if (lv) lv.textContent = LEVELS[sel.value] || '—';
+    updateSummary();
+  });
+  updateSummary();
 })();
 
 </script>

@@ -171,6 +171,14 @@ notes, and inject-response write-ups — not self-assessment.
   against those public frameworks until NICE publishes an
   agent-operations role.
 
+### D8 skill tree (6 branches)
+1. **Threat model**: agent identity, owner, model/provider, granted tools, and trust boundaries. *Evidence:* written inventory + trust-boundary diagram.
+2. **Prompt injection**: direct/indirect injection triage (OWASP LLM01:2026) and blocking untrusted external instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`). *Evidence:* annotated log triage + config check.
+3. **Tool abuse & excess privilege**: code-enforced tool allowlists, default-deny human approval gates, and secret isolation (OWASP LLM03:2026). *Evidence:* before/after test proving unauthorized high-risk tool calls are blocked.
+4. **Audit logging**: tool-call logging with secret redaction and verifiable hash-chained decision logs. *Evidence:* JSONL decision log + passing verifier output.
+5. **Deception & tarpit detection**: local honeypot mazes (Trapman), attacker-type classification, product-level agent ID, stealth browser signals, and documented blind spots. *Evidence:* analyzed local simulator log + honest limitations note.
+6. **Self-check & reporting**: 7-check configuration scorecard, authorized disclosure / scope verification, and evidence-gated reporting. *Evidence:* completed scorecard JSON + scope-verified report or self-fix ticket.
+
 ## Grading iron rules
 
 1. **Evidence first**: every level needs observable evidence; no evidence, no
